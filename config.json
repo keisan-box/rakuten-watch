@@ -1,0 +1,60 @@
+{
+  "site_title": "毎日更新 楽天売れ筋＆値下がりウォッチ",
+  "site_description": "楽天市場のジャンル別ランキングを毎朝自動で集計。前日からの値下がり・順位急上昇・新登場の商品をまとめてチェックできます。",
+  "base_url": "https://keisan-box.github.io/rakuten-watch",
+  "items_per_genre": 30,
+  "genres": [
+    {
+      "id": "0",
+      "slug": "all",
+      "name": "総合"
+    },
+    {
+      "id": "100227",
+      "slug": "food",
+      "name": "食品"
+    },
+    {
+      "id": "562637",
+      "slug": "appliances",
+      "name": "家電"
+    },
+    {
+      "id": "100026",
+      "slug": "pc",
+      "name": "パソコン・周辺機器"
+    },
+    {
+      "id": "100939",
+      "slug": "beauty",
+      "name": "美容・コスメ・香水"
+    },
+    {
+      "id": "215783",
+      "slug": "daily",
+      "name": "日用品雑貨・文房具・手芸"
+    },
+    {
+      "id": "558944",
+      "slug": "kitchen",
+      "name": "キッチン用品・食器・調理器具"
+    },
+    {
+      "id": "101213",
+      "slug": "pet",
+      "name": "ペット・ペットグッズ"
+    },
+    {
+      "id": "101070",
+      "slug": "outdoor",
+      "name": "スポーツ・アウトドア"
+    },
+    {
+      "id": "100533",
+      "slug": "baby",
+      "name": "キッズ・ベビー・マタニティ"
+    }
+  ],
+  "related_site_url": "https://keisan-box.github.io/",
+  "related_site_name": "無料で使える便利ツール集"
+}

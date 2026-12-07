@@ -1,0 +1,81 @@
+name: daily-shorts
+
+# 毎朝のサイト更新（daily-update）が成功したら、その日のデータでショート動画を作って投稿する
+on:
+  workflow_run:
+    workflows: ["daily-update"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "企画（空なら曜日で自動: drops / risers / new / spotlight）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts
+  cancel-in-progress: false
+
+jobs:
+  shorts:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install fonts, ffmpeg, Pillow
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk ffmpeg
+          pip install -q pillow
+      - name: Wait for VOICEVOX
+        run: |
+          for i in $(seq 1 60); do curl -sf localhost:50021/version && exit 0; sleep 2; done
+          echo "VOICEVOX が起動しませんでした（字幕のみで続行）"
+      - name: Make video
+        run: |
+          today=$(TZ=Asia/Tokyo date +%F)
+          if [ "$(python -c 'import json;print(json.load(open("data/latest.json"))["date"])')" != "$today" ]; then
+            echo "今日のデータがまだありません"; exit 1
+          fi
+          if [ -n "${{ github.event.inputs.format }}" ]; then
+            python shorts/make_short.py --format "${{ github.event.inputs.format }}"
+          else
+            python shorts/make_short.py
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-video
+          path: |
+            shorts/out/*.mp4
+            shorts/out/*.json
+            shorts/out/*.jpg
+          retention-days: 7
+      - name: Upload to YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+        run: python shorts/upload.py
+      - name: Record upload log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shorts/uploaded.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "shorts: $(TZ=Asia/Tokyo date +%F)"
+          git pull --rebase -q && git push

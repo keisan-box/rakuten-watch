@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#222;background:#fafafa;line-height:1.6}
+header{background:#bf0000;color:#fff;padding:12px 16px}
+header .logo{color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none}
+header nav{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:.85rem}
+header nav a{color:#ffe;text-decoration:none}
+.pr{font-size:.75rem;color:#666;background:#fff;margin:0;padding:6px 16px;border-bottom:1px solid #eee}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem}h2{font-size:1.15rem;border-left:4px solid #bf0000;padding-left:8px;margin-top:32px}
+.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #eee;border-radius:8px;padding:10px;font-size:.85rem}
+.card a{color:#222;text-decoration:none;display:block}
+.card img,.noimg{display:block;margin:0 auto 6px;width:128px;height:128px;object-fit:contain;background:#f3f3f3}
+.name{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.price{margin-top:4px;color:#bf0000}.price s{color:#999}.off{background:#bf0000;color:#fff;border-radius:3px;padding:0 4px;font-size:.75rem}
+.meta{color:#777;font-size:.75rem}.rank{font-weight:700;margin-bottom:4px}
+.b{font-size:.7rem;border-radius:3px;padding:0 4px;margin-left:4px;color:#fff}.up{background:#e65100}.down{background:#607d8b}.same{background:#bbb}.new{background:#2e7d32}
+.sum{border-collapse:collapse;background:#fff;font-size:.9rem}.sum td,.sum th{border:1px solid #ddd;padding:4px 10px;text-align:center}
+.empty{color:#888}
+footer{text-align:center;font-size:.8rem;color:#777;padding:24px 16px}
