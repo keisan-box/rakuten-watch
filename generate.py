@@ -35,7 +35,7 @@ JST = dt.timezone(dt.timedelta(hours=9))
 
 
 # ---------------------------------------------------------------- 取得
-def fetch_genre(genre_id, app_id, access_key, affiliate_id, limit):
+def fetch_genre(genre_id, app_id, access_key, affiliate_id, limit, site_url=""):
     params = {"applicationId": app_id, "accessKey": access_key, "formatVersion": "2",
               "elements": "rank,itemName,itemPrice,itemCode,itemUrl,affiliateUrl,mediumImageUrls,shopName,reviewAverage,reviewCount,pointRate"}
     if genre_id != "0":
@@ -43,7 +43,12 @@ def fetch_genre(genre_id, app_id, access_key, affiliate_id, limit):
     if affiliate_id:
         params["affiliateId"] = affiliate_id
     url = API + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "daily-ranking-site/1.0"})
+    headers = {"User-Agent": "daily-ranking-site/1.0"}
+    if site_url:  # 2026年の新APIはアプリ登録した「許可サイト」の Referer/Origin を要求する
+        parts = urllib.parse.urlsplit(site_url)
+        headers["Referer"] = site_url.rstrip("/") + "/"
+        headers["Origin"] = f"{parts.scheme}://{parts.netloc}"
+    req = urllib.request.Request(url, headers=headers)
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -281,8 +286,8 @@ def main():
             today = demo_items(g, day.toordinal(), limit)
         else:
             yesterday = prev_items.get(g["slug"], [])
-            today = fetch_genre(g["id"], app_id, key, aff, limit)
-            time.sleep(1.2)  # レート制限対策
+            today = fetch_genre(g["id"], app_id, key, aff, limit, cfg["base_url"])
+            time.sleep(1.6)  # レート制限対策
         drops, risers, new = diff(today, yesterday)
         results[g["slug"]] = {"items": today, "drops": drops, "risers": risers, "new": new}
         raw[g["slug"]] = [{k: v for k, v in i.items() if not k.startswith("prev_")} for i in today]
