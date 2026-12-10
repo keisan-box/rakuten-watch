@@ -275,7 +275,7 @@ def main():
         prev_items = prev.get("prev_genres", {})  # 同じ日に再実行したときは前日分と比較する
 
     app_id, key = os.environ.get("RAKUTEN_APP_ID"), os.environ.get("RAKUTEN_ACCESS_KEY")
-    aff = os.environ.get("RAKUTEN_AFFILIATE_ID", "")
+    aff = os.environ.get("RAKUTEN_AFFILIATE_ID") or cfg.get("rakuten_affiliate_id", "")  # 公開リンクに含まれるIDなので設定ファイルに置いてよい
     if not args.demo and not (app_id and key):
         sys.exit("RAKUTEN_APP_ID と RAKUTEN_ACCESS_KEY を設定してください（動作確認だけなら --demo）")
 
