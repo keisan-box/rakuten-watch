@@ -356,11 +356,20 @@ def main():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     state = load_state()
 
-    if not a.dry_run and any(h["date"] == day.isoformat() and h["slot"] == slot for h in state["history"]):
-        print(f"{day} {slot} は投稿済みのためスキップ")
-        return
-    kind, cands = build(cfg, state, slot, day)
-    plat = cfg["platforms"]
+    # 同じ日・同じ枠で投稿済みなら、失敗した投稿先だけ同じネタでやり直す（手動の再実行用）
+    prev = next((h for h in reversed(state["history"]) if h["date"] == day.isoformat() and h["slot"] == slot), None)
+    retry_only = None
+    if prev and not a.dry_run:
+        retry_only = {k for k, v in prev.get("results", {}).items() if not str(v).startswith("ok")}
+        if not retry_only or "cands" not in prev:
+            print(f"{day} {slot} は投稿済みのためスキップ")
+            return
+        kind, cands = prev["kind"], prev["cands"]
+    else:
+        kind, cands = build(cfg, state, slot, day)
+    plat = dict(cfg["platforms"])
+    if retry_only is not None:
+        plat = {k: (v if k in retry_only else False) for k, v in plat.items()}
     results = {}
     errors = 0
     targets = []
@@ -386,7 +395,11 @@ def main():
 
     if a.dry_run:
         return
-    state["history"] = (state["history"] + [{"date": day.isoformat(), "slot": slot, "kind": kind, "results": results}])[-120:]
+    if prev and retry_only is not None:
+        prev["results"].update(results)
+    else:
+        state["history"] = (state["history"] + [{"date": day.isoformat(), "slot": slot, "kind": kind,
+                                                 "cands": cands, "results": results}])[-60:]
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     if errors and errors == len(targets):
         sys.exit("すべての投稿先で失敗しました")
