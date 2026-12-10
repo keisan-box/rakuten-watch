@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+"""SNS自動投稿（Bluesky / Threads / X）— Python標準ライブラリのみ
+
+  python post.py --slot morning --dry-run    # 投稿せずに文面だけ表示
+  python post.py                             # 日本時間の時刻で朝/夕を判定して投稿
+
+環境変数（GitHub Actions の Secrets に登録）
+  BLUESKY_HANDLE, BLUESKY_APP_PASSWORD        Bluesky（アプリパスワード）
+  THREADS_TOKEN                               Threads（長期アクセストークン）
+  X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET   X を api モードで使う場合
+  GITHUB_TOKEN, GITHUB_REPOSITORY             X を intent モードで使う場合（Actionsが自動で渡す）
+
+スパム扱いを避けるためのルール（コードで強制）
+  - 1日2回まで。同じネタは全部使い切るまで再投稿しない。2周目以降は文面の型を変える
+  - 宣伝（販売ページへの誘導）は週1回。残りは役に立つ情報（プロンプト・ツール・値下がり情報）
+  - ハッシュタグは1投稿2個まで。フォロー・いいね・リプライの自動化はしない
+  - 楽天の商品紹介には #PR を付ける（ステマ規制対応）
+"""
+import argparse
+import base64
+import datetime as dt
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+JST = dt.timezone(dt.timedelta(hours=9))
+STATE = ROOT / "state.json"
+LIMITS = {"bluesky": 300, "threads": 500, "x": 280}
+
+
+# ---------------------------------------------------------------- 文字数
+def x_len(s):
+    """Xの文字数（全角=2、URL=23）"""
+    n = 0
+    for part in re.split(r"(https?://\S+)", s):
+        if part.startswith("http"):
+            n += 23
+            continue
+        for ch in part:
+            n += 2 if unicodedata.east_asian_width(ch) in "WFA" or ord(ch) > 0x2000 else 1
+    return n
+
+
+def plain_len(s):
+    return len(s)
+
+
+COUNTERS = {"bluesky": plain_len, "threads": plain_len, "x": x_len}
+
+
+def usable(url):
+    return bool(url) and "USERNAME" not in url and "REPO" not in url
+
+
+# ---------------------------------------------------------------- ネタ
+def load_prompts():
+    text = (ROOT / "content" / "prompts.txt").read_text(encoding="utf-8")
+    out = []
+    for m in re.finditer(r"^### (\d+)\. (.+?)\n```\n(.*?)```\n(?:もう一押し：([^\n]+))?", text, re.S | re.M):
+        num, title, body, tip = m.group(1), m.group(2).strip(), m.group(3).strip(), (m.group(4) or "").strip()
+        out.append({"id": f"p{num}", "title": title, "body": body, "tip": tip})
+    return out
+
+
+def load_tools(cfg):
+    """ツールサイトの tools.json / games.json を毎回取りにいく（ツールが増えても自動で反映）。失敗したら同梱のコピー"""
+    items = []
+    for key, kind in (("tools_json_url", "tool"), ("games_json_url", "game")):
+        url = cfg.get(key, "")
+        try:
+            data = fetch_json(url) if usable(url) else None
+        except (urllib.error.URLError, ValueError):
+            data = None
+        if data is None and kind == "tool":
+            data = json.loads((ROOT / "content" / "tools.json").read_text(encoding="utf-8"))
+        for d in data or []:
+            items.append(dict(d, kind=kind))
+    return items
+
+
+def prompt_post(p, cfg, cycle, with_cta):
+    """長い順に候補を返す。プラットフォームの上限に収まる最初の候補を使う"""
+    lines = p["body"].splitlines()
+    head = ["【仕事で使えるAIプロンプト】", "【コピペOKのAIプロンプト】", "【今日のAIプロンプト】"][cycle % 3]
+    tip = f"\n\n答えが物足りなければ続けて「{p['tip'].strip('「」')}」と送るのがコツです。" if p["tip"] else ""
+    booth = cfg["links"].get("booth_item", "")
+    cta = f"\n\n50個まとめたPDF→ {booth}" if with_cta and usable(booth) else ""
+    tag = "\n#ChatGPT #AI活用"
+    short_body = "\n".join(lines[:2])
+    cands = [
+        f"{head}{p['title']}\n\n{p['body']}{tip}{cta}{tag}",
+        f"{head}{p['title']}\n\n{p['body']}{tip}{cta}",
+        f"{head}{p['title']}\n\n{p['body']}{cta}",
+        f"{head}{p['title']}\n\n{short_body}\n（以下、条件を箇条書きで指定）{tip}{cta}",
+        f"{head}{p['title']}\n\n{short_body}{cta}",
+        f"{head}{p['title']}\n\n{lines[0]}{cta}",
+        f"{head}{p['title']}\n{lines[0]}",
+    ]
+    return cands
+
+
+GAME_TEMPLATES = [
+    "ちょっとした息抜きに、無料のブラウザゲームをどうぞ。\n「{h1}」{desc}",
+    "{h1}：{desc}",
+]
+
+TOOL_TEMPLATES = [
+    "{h1}、ブックマークしておくと地味に便利です。\n{desc}\n登録不要・無料で使えます。",
+    "「{h1}」をサッと済ませたい時用のツールを置いています。\n{desc}",
+    "{desc}\nスマホでも使える無料ツールです（{h1}）。",
+]
+
+
+def tool_post(t, cfg, cycle):
+    base = cfg["links"].get("tools_site", "")
+    url = f"{base.rstrip('/')}/{t['slug']}/" if usable(base) else ""
+    tpl = GAME_TEMPLATES if t.get("kind") == "game" else TOOL_TEMPLATES
+    body = tpl[cycle % len(tpl)].format(h1=t["h1"], desc=t["desc"])
+    tail = f"\n{url}" if url else ""
+    first = t["desc"].split("。")[0] + "。"
+    label = "無料ゲーム" if t.get("kind") == "game" else "無料ツール"
+    return [f"{body}{tail}", f"{t['h1']}の{label}。\n{first}{tail}", f"{t['h1']}の{label}{tail}"]
+
+
+def promo_post(cfg, idx):
+    booth = cfg["links"].get("booth", "")
+    if not usable(booth):
+        return None
+    texts = cfg["promo_texts"]
+    t = texts[idx % len(texts)]
+    first = t.split("\n")[0]
+    return [f"{t}\n\n▶ {booth}", f"{first}\n\n▶ {booth}",
+            f"コピペで使えるAIプロンプト集を、仕事・副業・家事・勉強など場面別に出しています。\n▶ {booth}"]
+
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "sns-autopost/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def rakuten_post(cfg, day):
+    base, site = cfg.get("rakuten_data_base", ""), cfg["links"].get("rakuten_site", "")
+    if not (base and usable(base) and usable(site)):
+        return None
+    try:
+        if base.startswith("http"):
+            snap = fetch_json(f"{base}{day.isoformat()}.json")
+        else:  # 同じリポジトリ内の data/daily を直接読む
+            snap = json.loads((ROOT / base / f"{day.isoformat()}.json").read_text(encoding="utf-8"))
+    except (urllib.error.URLError, ValueError, OSError) as e:
+        print(f"楽天データなし: {e}")
+        return None
+    drops = [i for i in snap.get("drops", []) if i.get("prev_price")][:3]
+    if not drops:
+        return None
+    url = f"{site.rstrip('/')}/archive/{day.isoformat()}.html"
+
+    def line(i, n):
+        name = re.sub(r"[【\[].*?[】\]]", "", i["name"]).strip() or i["name"]
+        name = name[:n] + ("…" if len(name) > n else "")
+        pct = round((i["prev_price"] - i["price"]) / i["prev_price"] * 100)
+        return f"・{name} {i['prev_price']:,}→{i['price']:,}円（-{pct}%）"
+
+    head = f"【{day.month}/{day.day} 楽天の売れ筋 値下がり】"
+    tail = f"\n\nランキング上位から毎朝自動でまとめています→ {url}\n#PR"
+    return [
+        head + "\n" + "\n".join(line(i, 30) for i in drops) + tail,
+        head + "\n" + "\n".join(line(i, 18) for i in drops) + tail,
+        head + "\n" + "\n".join(line(i, 14) for i in drops[:2]) + f"\n{url}\n#PR",
+        head + "\n" + line(drops[0], 14) + f"\n{url}\n#PR",
+    ]
+
+
+def strip_links(text):
+    """X APIはリンク付き投稿が1件約30円と高いので、リンクを外して「プロフィールから」に置き換える"""
+    if "http" not in text:
+        return text
+    t = re.sub(r"\s*(▶|→)?\s*https?://\S+", "", text)
+    t = re.sub(r"\n.*PDF$", "", t)
+    return t.strip() + "\n（リンクはプロフィールから）"
+
+
+def fit(cands, platform, allow_links=True):
+    count = COUNTERS[platform]
+    for c in cands:
+        c = c if allow_links else strip_links(c)
+        if count(c) <= LIMITS[platform]:
+            return c
+    c = cands[-1] if allow_links else strip_links(cands[-1])
+    while count(c) > LIMITS[platform]:
+        c = c[:-2]
+    return c + "…"
+
+
+# ---------------------------------------------------------------- 状態
+def load_state():
+    if STATE.exists():
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    return {"used": {"prompt": [], "tool": []}, "cycle": {"prompt": 0, "tool": 0}, "promo": 0, "prompt_count": 0, "history": []}
+
+
+def pick(state, kind, items):
+    used = set(state["used"][kind])
+    left = [i for i in items if (i["id"] if "id" in i else i["slug"]) not in used]
+    if not left:
+        state["used"][kind] = []
+        state["cycle"][kind] += 1
+        left = items
+    it = left[0]
+    state["used"][kind].append(it["id"] if "id" in it else it["slug"])
+    return it
+
+
+def build(cfg, state, slot, day):
+    """(種類, 候補リスト) を返す"""
+    if slot == "morning":
+        r = rakuten_post(cfg, day)
+        if r:
+            return "rakuten", r
+        kind = "prompt"
+    else:
+        kind = cfg["evening_by_weekday"][day.weekday()]
+    if kind == "promo":
+        p = promo_post(cfg, state["promo"])
+        if p:
+            state["promo"] += 1
+            return "promo", p
+        kind = "prompt"
+    if kind == "tool":
+        t = pick(state, "tool", load_tools(cfg))
+        return "tool", tool_post(t, cfg, state["cycle"]["tool"])
+    p = pick(state, "prompt", load_prompts())
+    state["prompt_count"] += 1
+    return "prompt", prompt_post(p, cfg, state["cycle"]["prompt"], with_cta=state["prompt_count"] % 4 == 0)
+
+
+# ---------------------------------------------------------------- 投稿先
+def http(method, url, data=None, headers=None, form=False):
+    h = {"User-Agent": "sns-autopost/1.0"}
+    h.update(headers or {})
+    body = None
+    if data is not None:
+        if form:
+            body = urllib.parse.urlencode(data).encode()
+            h["Content-Type"] = "application/x-www-form-urlencoded"
+        else:
+            body = json.dumps(data).encode()
+            h["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read()
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{method} {url.split('?')[0]} -> HTTP {e.code}: {e.read()[:400]!r}") from None
+
+
+def bluesky_facets(text):
+    b = text.encode("utf-8")
+    facets = []
+    for m in re.finditer(rb"https?://[^\s]+", b):
+        facets.append({"index": {"byteStart": m.start(), "byteEnd": m.end()},
+                       "features": [{"$type": "app.bsky.richtext.facet#link", "uri": m.group().decode()}]})
+    for m in re.finditer(rb"(?:^|\s)(#[^\s#]+)", b):
+        s, e = m.start(1), m.end(1)
+        facets.append({"index": {"byteStart": s, "byteEnd": e},
+                       "features": [{"$type": "app.bsky.richtext.facet#tag", "tag": b[s + 1:e].decode()}]})
+    return facets
+
+
+def post_bluesky(text):
+    handle, pw = os.environ.get("BLUESKY_HANDLE"), os.environ.get("BLUESKY_APP_PASSWORD")
+    if not (handle and pw):
+        return "skip: BLUESKY_HANDLE / BLUESKY_APP_PASSWORD 未設定"
+    s = http("POST", "https://bsky.social/xrpc/com.atproto.server.createSession", {"identifier": handle, "password": pw})
+    rec = {"$type": "app.bsky.feed.post", "text": text, "langs": ["ja"],
+           "createdAt": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")}
+    f = bluesky_facets(text)
+    if f:
+        rec["facets"] = f
+    r = http("POST", "https://bsky.social/xrpc/com.atproto.repo.createRecord",
+             {"repo": s["did"], "collection": "app.bsky.feed.post", "record": rec},
+             {"Authorization": f"Bearer {s['accessJwt']}"})
+    return f"ok {r.get('uri')}"
+
+
+def post_threads(text):
+    tok = os.environ.get("THREADS_TOKEN")
+    if not tok:
+        return "skip: THREADS_TOKEN 未設定"
+    c = http("POST", "https://graph.threads.net/v1.0/me/threads",
+             {"media_type": "TEXT", "text": text, "access_token": tok}, form=True)
+    time.sleep(5)  # 公式推奨：作成から公開まで少し待つ
+    r = http("POST", "https://graph.threads.net/v1.0/me/threads_publish",
+             {"creation_id": c["id"], "access_token": tok}, form=True)
+    return f"ok {r.get('id')}"
+
+
+def oauth1_header(method, url, ck, cs, tk, ts):
+    q = lambda s: urllib.parse.quote(s, safe="~")
+    p = {"oauth_consumer_key": ck, "oauth_nonce": secrets.token_hex(16), "oauth_signature_method": "HMAC-SHA1",
+         "oauth_timestamp": str(int(time.time())), "oauth_token": tk, "oauth_version": "1.0"}
+    base = "&".join([method, q(url), q("&".join(f"{q(k)}={q(v)}" for k, v in sorted(p.items())))])
+    p["oauth_signature"] = base64.b64encode(hmac.new(f"{q(cs)}&{q(ts)}".encode(), base.encode(), hashlib.sha1).digest()).decode()
+    return "OAuth " + ", ".join(f'{q(k)}="{q(v)}"' for k, v in sorted(p.items()))
+
+
+def post_x_api(text):
+    keys = [os.environ.get(k) for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")]
+    if not all(keys):
+        return "skip: X_API_* 未設定"
+    url = "https://api.x.com/2/tweets"
+    r = http("POST", url, {"text": text}, {"Authorization": oauth1_header("POST", url, *keys)})
+    return f"ok {r.get('data', {}).get('id')}"
+
+
+def post_x_intent(text, day, slot):
+    """無料モード：下書き入りのX投稿リンクを GitHub Issue で届ける（スマホのGitHubアプリに通知が来る）"""
+    tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    link = "https://x.com/intent/post?text=" + urllib.parse.quote(text)
+    if not (tok and repo):
+        return f"skip: GITHUB_TOKEN 未設定（リンク: {link}）"
+    api = f"https://api.github.com/repos/{repo}/issues"
+    gh = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
+    for old in http("GET", f"{api}?state=open&labels=x-post&per_page=50", headers=gh):
+        http("PATCH", f"{api}/{old['number']}", {"state": "closed"}, gh)
+    label = "朝" if slot == "morning" else "夜"
+    body = (f"### [▶ タップしてXで投稿する]({link})\n\n開いたら内容を確認して「ポスト」を押すだけです。\n\n"
+            f"---\n{text}\n")
+    r = http("POST", api, {"title": f"X投稿 {day.month}/{day.day} {label}", "body": body, "labels": ["x-post"]}, gh)
+    return f"ok issue #{r.get('number')}"
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slot", choices=["morning", "evening"])
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--date", help="YYYY-MM-DD（テスト用）")
+    a = ap.parse_args()
+    now = dt.datetime.now(JST)
+    day = dt.date.fromisoformat(a.date) if a.date else now.date()
+    slot = a.slot or ("morning" if now.hour < 12 else "evening")
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    state = load_state()
+
+    if not a.dry_run and any(h["date"] == day.isoformat() and h["slot"] == slot for h in state["history"]):
+        print(f"{day} {slot} は投稿済みのためスキップ")
+        return
+    kind, cands = build(cfg, state, slot, day)
+    plat = cfg["platforms"]
+    results = {}
+    errors = 0
+    targets = []
+    if plat.get("bluesky"):
+        targets.append(("bluesky", fit(cands, "bluesky"), post_bluesky))
+    if plat.get("threads"):
+        targets.append(("threads", fit(cands, "threads"), post_threads))
+    if plat.get("x") == "api":
+        targets.append(("x", fit(cands, "x", cfg.get("x_api_allow_links", False)), post_x_api))
+    elif plat.get("x") == "intent":
+        targets.append(("x", fit(cands, "x"), lambda t: post_x_intent(t, day, slot)))
+
+    for name, text, fn in targets:
+        print(f"===== {name} ({kind}, {COUNTERS[name](text)}/{LIMITS[name]}) =====\n{text}\n")
+        if a.dry_run:
+            continue
+        try:
+            results[name] = fn(text)
+        except Exception as e:  # 1つ失敗しても他は投稿する
+            results[name] = f"error: {e}"
+            errors += 1
+        print(f"-> {results[name]}")
+
+    if a.dry_run:
+        return
+    state["history"] = (state["history"] + [{"date": day.isoformat(), "slot": slot, "kind": kind, "results": results}])[-120:]
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    if errors and errors == len(targets):
+        sys.exit("すべての投稿先で失敗しました")
+
+
+if __name__ == "__main__":
+    main()

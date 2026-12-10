@@ -1,0 +1,23 @@
+name: threads-token-refresh
+# Threads の長期トークンは60日で切れるので、毎週日曜に延長して Secret を上書きする。
+# Threads を使わないなら何もしない。必要な Secret: THREADS_TOKEN, GH_PAT（このリポジトリの Secrets 書き込み権限つき）
+
+on:
+  schedule:
+    - cron: "41 18 * * 6"   # 日曜 3:41 JST
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh token
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$THREADS_TOKEN" ] || [ -z "$GH_TOKEN" ]; then echo "Threads未使用のためスキップ"; exit 0; fi
+          NEW=$(curl -sf "https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=$THREADS_TOKEN" | python3 -c "import sys,json;print(json.load(sys.stdin)['access_token'])")
+          echo "::add-mask::$NEW"
+          gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW"
+          echo "更新しました"

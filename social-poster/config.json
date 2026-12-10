@@ -1,0 +1,28 @@
+{
+  "links": {
+    "booth": "https://ai-prompt-work.booth.pm",
+    "booth_item": "https://ai-prompt-work.booth.pm/items/9317503",
+    "note": "https://note.com/shigoto_ailab",
+    "tools_site": "https://keisan-box.github.io",
+    "rakuten_site": "https://keisan-box.github.io/rakuten-watch"
+  },
+  "tools_json_url": "https://raw.githubusercontent.com/keisan-box/keisan-box.github.io/main/tools.json",
+  "games_json_url": "https://raw.githubusercontent.com/keisan-box/keisan-box.github.io/main/games.json",
+  "rakuten_data_base": "../data/daily/",
+
+  "platforms": {
+    "bluesky": true,
+    "threads": false,
+    "x": "intent"
+  },
+  "x_api_allow_links": false,
+
+  "schedule_note": "曜日ごとの夕方の投稿内容。0=月曜。朝は楽天の値下がり情報（データが無い日はプロンプト）。",
+  "evening_by_weekday": ["prompt", "tool", "prompt", "tool", "prompt", "promo", "tool"],
+
+  "promo_texts": [
+    "AIに頼んでも「ありきたりな答え」しか返ってこない時は、指示に「役割・目的・条件・出力形式」の4つが入っているか見直すと変わります。\nこの4つで組んだプロンプト集を、仕事・副業・家事・勉強など場面別に出しています。",
+    "【 】を書き換えて貼るだけで使えるAIプロンプト集を作っています。\n仕事のメール、フリーランスの事務、Excel、転職活動、資格の勉強など。どれもChatGPT・Claude・Geminiで使えます。",
+    "「お断りメール」「議事録の整形」「見積もりの文面」など、毎週のように使うAIプロンプトを場面別のPDFにまとめています。どれにも「もう一押し」の追加指示つきです。"
+  ]
+}
