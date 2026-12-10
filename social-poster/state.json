@@ -1,0 +1,25 @@
+{
+ "used": {
+  "prompt": [
+   "p1"
+  ],
+  "tool": []
+ },
+ "cycle": {
+  "prompt": 0,
+  "tool": 0
+ },
+ "promo": 0,
+ "prompt_count": 1,
+ "history": [
+  {
+   "date": "2026-12-11",
+   "slot": "morning",
+   "kind": "prompt",
+   "results": {
+    "bluesky": "error: POST https://bsky.social/xrpc/com.atproto.server.createSession -> HTTP 401: b'{\"error\":\"AuthenticationRequired\",\"message\":\"Invalid identifier or password\"}'",
+    "x": "ok issue #1"
+   }
+  }
+ ]
+}
