@@ -280,8 +280,8 @@ def bluesky_facets(text):
     return facets
 
 
-def post_bluesky(text):
-    handle, pw = os.environ.get("BLUESKY_HANDLE"), os.environ.get("BLUESKY_APP_PASSWORD")
+def post_bluesky(text, handle=""):
+    handle, pw = os.environ.get("BLUESKY_HANDLE") or handle, os.environ.get("BLUESKY_APP_PASSWORD")
     if not (handle and pw):
         return "skip: BLUESKY_HANDLE / BLUESKY_APP_PASSWORD 未設定"
     s = http("POST", "https://bsky.social/xrpc/com.atproto.server.createSession", {"identifier": handle, "password": pw})
@@ -365,7 +365,7 @@ def main():
     errors = 0
     targets = []
     if plat.get("bluesky"):
-        targets.append(("bluesky", fit(cands, "bluesky"), post_bluesky))
+        targets.append(("bluesky", fit(cands, "bluesky"), lambda t: post_bluesky(t, cfg.get("bluesky_handle", ""))))
     if plat.get("threads"):
         targets.append(("threads", fit(cands, "threads"), post_threads))
     if plat.get("x") == "api":

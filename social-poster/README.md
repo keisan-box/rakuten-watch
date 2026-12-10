@@ -24,7 +24,7 @@ GitHub Actions で毎日2回（7:13 と 20:07、日本時間）自動で出し�
 ## 初回セットアップ（本人の作業あり）
 1. **GitHub**：済み（`keisan-box/rakuten-watch` の `social-poster/` に設置。Secrets はこのリポジトリに登録）
 2. **Bluesky**：アカウント作成 → 設定 → プライバシーとセキュリティ → アプリパスワード → 作成
-   - Secrets に `BLUESKY_HANDLE`（例 `xxxx.bsky.social`）と `BLUESKY_APP_PASSWORD` を登録
+   - `config.json` の `bluesky_handle` にハンドル（設定済み: shigoto-ailab.bsky.social）、Secrets に `BLUESKY_APP_PASSWORD` を登録
 3. **X（intent方式）**：アカウント作成とプロフィール設定だけ。スマホに GitHub アプリを入れ、このリポジトリの通知をオンに
    - プロフィールのリンク欄には計算ツールサイトのトップ（他サイトにもリンクあり）を入れる
    - api方式にする場合だけ：developer.x.com で開発者登録 → アプリ作成（権限 Read and write）→ クレジット購入と上限設定 → `X_API_KEY` `X_API_SECRET` `X_ACCESS_TOKEN` `X_ACCESS_SECRET` を登録

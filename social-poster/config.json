@@ -10,6 +10,7 @@
   "games_json_url": "https://raw.githubusercontent.com/keisan-box/keisan-box.github.io/main/games.json",
   "rakuten_data_base": "../data/daily/",
 
+  "bluesky_handle": "shigoto-ailab.bsky.social",
   "platforms": {
     "bluesky": true,
     "threads": false,
