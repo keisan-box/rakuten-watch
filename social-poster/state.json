@@ -17,7 +17,7 @@
    "slot": "morning",
    "kind": "prompt",
    "results": {
-    "bluesky": "error: POST https://bsky.social/xrpc/com.atproto.server.createSession -> HTTP 401: b'{\"error\":\"AuthenticationRequired\",\"message\":\"Invalid identifier or password\"}'",
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4ddmijkbp2l",
     "x": "ok issue #1"
    },
    "cands": [
