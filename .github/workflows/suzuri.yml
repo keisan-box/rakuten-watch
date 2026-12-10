@@ -1,0 +1,41 @@
+name: suzuri-daily
+
+on:
+  schedule:
+    - cron: "43 0 * * *"   # 毎朝 9:43 JST に2点ずつ SUZURI へ出品
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: suzuri
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: suzuri-shop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Render new designs
+        run: python render.py
+      - name: Post to SUZURI
+        env:
+          SUZURI_TOKEN: ${{ secrets.SUZURI_TOKEN }}
+        run: python post.py
+      - name: Commit progress
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posted.json designs
+          git diff --cached --quiet && exit 0
+          git commit -m "suzuri: $(TZ=Asia/Tokyo date +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

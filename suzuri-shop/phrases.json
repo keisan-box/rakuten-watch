@@ -1,0 +1,578 @@
+[
+ {
+  "id": "d001",
+  "style": "hanko",
+  "lines": [
+   "定時退社"
+  ],
+  "en": "LEAVING ON TIME",
+  "category": "work"
+ },
+ {
+  "id": "d002",
+  "style": "yoko",
+  "lines": [
+   "本日のやる気",
+   "売り切れ"
+  ],
+  "en": "MOTIVATION: SOLD OUT",
+  "category": "work"
+ },
+ {
+  "id": "d003",
+  "style": "tate",
+  "lines": [
+   "会議より",
+   "昼寝"
+  ],
+  "en": "NAP > MEETING",
+  "category": "work"
+ },
+ {
+  "id": "d004",
+  "style": "hanko",
+  "lines": [
+   "在宅勤務中"
+  ],
+  "en": "WORKING FROM HOME",
+  "category": "work"
+ },
+ {
+  "id": "d005",
+  "style": "yoko",
+  "lines": [
+   "既読にしてから",
+   "三日目"
+  ],
+  "en": "DAY 3 SINCE I READ IT",
+  "category": "work"
+ },
+ {
+  "id": "d006",
+  "style": "tate",
+  "lines": [
+   "とりあえず",
+   "寝る"
+  ],
+  "en": "SLEEP FIRST",
+  "category": "life"
+ },
+ {
+  "id": "d007",
+  "style": "hanko",
+  "lines": [
+   "月曜日は",
+   "休業日"
+  ],
+  "en": "CLOSED ON MONDAYS",
+  "category": "work"
+ },
+ {
+  "id": "d008",
+  "style": "dot",
+  "lines": [
+   "やる気",
+   "HP 3/100"
+  ],
+  "en": "HP 3/100",
+  "category": "game"
+ },
+ {
+  "id": "d009",
+  "style": "tate",
+  "lines": [
+   "ねむい"
+  ],
+  "en": "SLEEPY",
+  "category": "life"
+ },
+ {
+  "id": "d010",
+  "style": "tate",
+  "lines": [
+   "布団から",
+   "出られない"
+  ],
+  "en": "CAN'T LEAVE MY FUTON",
+  "category": "life"
+ },
+ {
+  "id": "d011",
+  "style": "tate",
+  "lines": [
+   "おなか",
+   "すいた"
+  ],
+  "en": "HUNGRY",
+  "category": "life"
+ },
+ {
+  "id": "d012",
+  "style": "tate",
+  "lines": [
+   "早く",
+   "帰りたい"
+  ],
+  "en": "WANNA GO HOME",
+  "category": "work"
+ },
+ {
+  "id": "d013",
+  "style": "yoko",
+  "lines": [
+   "今日も",
+   "生きてて",
+   "えらい"
+  ],
+  "en": "PROUD OF YOU FOR TODAY",
+  "category": "life"
+ },
+ {
+  "id": "d014",
+  "style": "hanko",
+  "lines": [
+   "休憩中"
+  ],
+  "en": "ON BREAK",
+  "category": "work"
+ },
+ {
+  "id": "d015",
+  "style": "hanko",
+  "lines": [
+   "有給",
+   "消化中"
+  ],
+  "en": "ON PAID LEAVE",
+  "category": "work"
+ },
+ {
+  "id": "d016",
+  "style": "tate",
+  "lines": [
+   "気合いで",
+   "乗り切る"
+  ],
+  "en": "POWERED BY GUTS",
+  "category": "work"
+ },
+ {
+  "id": "d017",
+  "style": "yoko",
+  "lines": [
+   "締め切りは",
+   "明日の私に",
+   "任せた"
+  ],
+  "en": "TOMORROW-ME WILL HANDLE IT",
+  "category": "work"
+ },
+ {
+  "id": "d018",
+  "style": "hanko",
+  "lines": [
+   "残業しない",
+   "宣言"
+  ],
+  "en": "NO OVERTIME",
+  "category": "work"
+ },
+ {
+  "id": "d019",
+  "style": "hanko",
+  "lines": [
+   "二度寝",
+   "推進委員会"
+  ],
+  "en": "SECOND SLEEP COMMITTEE",
+  "category": "life"
+ },
+ {
+  "id": "d020",
+  "style": "tate",
+  "lines": [
+   "甘いものは",
+   "別腹"
+  ],
+  "en": "DESSERT STOMACH",
+  "category": "food"
+ },
+ {
+  "id": "d021",
+  "style": "yoko",
+  "lines": [
+   "カフェイン",
+   "駆動"
+  ],
+  "en": "CAFFEINE POWERED",
+  "category": "work"
+ },
+ {
+  "id": "d022",
+  "style": "dot",
+  "lines": [
+   "LV.1",
+   "社会人"
+  ],
+  "en": "LV.1 ADULT",
+  "category": "game"
+ },
+ {
+  "id": "d023",
+  "style": "dot",
+  "lines": [
+   "ステータス",
+   "眠気 MAX"
+  ],
+  "en": "STATUS: SLEEPY MAX",
+  "category": "game"
+ },
+ {
+  "id": "d024",
+  "style": "dot",
+  "lines": [
+   "MP切れ"
+  ],
+  "en": "OUT OF MP",
+  "category": "game"
+ },
+ {
+  "id": "d025",
+  "style": "dot",
+  "lines": [
+   "セーブして",
+   "寝ます"
+  ],
+  "en": "SAVING... GOOD NIGHT",
+  "category": "game"
+ },
+ {
+  "id": "d026",
+  "style": "dot",
+  "lines": [
+   "ログアウト",
+   "したい"
+  ],
+  "en": "WANT TO LOG OUT",
+  "category": "game"
+ },
+ {
+  "id": "d027",
+  "style": "tate",
+  "lines": [
+   "晴れのち",
+   "昼寝"
+  ],
+  "en": "SUNNY, THEN NAP",
+  "category": "life"
+ },
+ {
+  "id": "d028",
+  "style": "yoko",
+  "lines": [
+   "米で",
+   "動いてます"
+  ],
+  "en": "RUNS ON RICE",
+  "category": "food"
+ },
+ {
+  "id": "d029",
+  "style": "hanko",
+  "lines": [
+   "麺類",
+   "愛好会"
+  ],
+  "en": "NOODLE LOVERS CLUB",
+  "category": "food"
+ },
+ {
+  "id": "d030",
+  "style": "tate",
+  "lines": [
+   "餃子"
+  ],
+  "en": "GYOZA",
+  "category": "food"
+ },
+ {
+  "id": "d031",
+  "style": "tate",
+  "lines": [
+   "寿司"
+  ],
+  "en": "SUSHI",
+  "category": "food"
+ },
+ {
+  "id": "d032",
+  "style": "tate",
+  "lines": [
+   "ラーメン"
+  ],
+  "en": "RAMEN",
+  "category": "food"
+ },
+ {
+  "id": "d033",
+  "style": "tate",
+  "lines": [
+   "天ぷら"
+  ],
+  "en": "TEMPURA",
+  "category": "food"
+ },
+ {
+  "id": "d034",
+  "style": "tate",
+  "lines": [
+   "抹茶"
+  ],
+  "en": "MATCHA",
+  "category": "food"
+ },
+ {
+  "id": "d035",
+  "style": "tate",
+  "lines": [
+   "焼き鳥"
+  ],
+  "en": "YAKITORI",
+  "category": "food"
+ },
+ {
+  "id": "d036",
+  "style": "tate",
+  "lines": [
+   "おにぎり"
+  ],
+  "en": "ONIGIRI",
+  "category": "food"
+ },
+ {
+  "id": "d037",
+  "style": "tate",
+  "lines": [
+   "猫"
+  ],
+  "en": "NEKO / CAT",
+  "category": "animal"
+ },
+ {
+  "id": "d038",
+  "style": "tate",
+  "lines": [
+   "忍耐"
+  ],
+  "en": "PATIENCE",
+  "category": "kanji"
+ },
+ {
+  "id": "d039",
+  "style": "tate",
+  "lines": [
+   "一期一会"
+  ],
+  "en": "ONCE IN A LIFETIME",
+  "category": "kanji"
+ },
+ {
+  "id": "d040",
+  "style": "tate",
+  "lines": [
+   "七転び",
+   "八起き"
+  ],
+  "en": "FALL SEVEN, RISE EIGHT",
+  "category": "kanji"
+ },
+ {
+  "id": "d041",
+  "style": "yoko",
+  "lines": [
+   "猫に",
+   "養われたい"
+  ],
+  "en": "LET MY CAT SUPPORT ME",
+  "category": "animal"
+ },
+ {
+  "id": "d042",
+  "style": "hanko",
+  "lines": [
+   "犬派です"
+  ],
+  "en": "DOG PERSON",
+  "category": "animal"
+ },
+ {
+  "id": "d043",
+  "style": "hanko",
+  "lines": [
+   "猫派です"
+  ],
+  "en": "CAT PERSON",
+  "category": "animal"
+ },
+ {
+  "id": "d044",
+  "style": "yoko",
+  "lines": [
+   "推しが",
+   "尊い"
+  ],
+  "en": "MY FAVE IS PRECIOUS",
+  "category": "oshi"
+ },
+ {
+  "id": "d045",
+  "style": "yoko",
+  "lines": [
+   "推し活費",
+   "捻出中"
+  ],
+  "en": "SAVING FOR MY FAVE",
+  "category": "oshi"
+ },
+ {
+  "id": "d046",
+  "style": "hanko",
+  "lines": [
+   "人見知り",
+   "です"
+  ],
+  "en": "I'M SHY",
+  "category": "life"
+ },
+ {
+  "id": "d047",
+  "style": "hanko",
+  "lines": [
+   "読書中"
+  ],
+  "en": "READING",
+  "category": "life"
+ },
+ {
+  "id": "d048",
+  "style": "dot",
+  "lines": [
+   "充電中"
+  ],
+  "en": "CHARGING...",
+  "category": "game"
+ },
+ {
+  "id": "d049",
+  "style": "dot",
+  "lines": [
+   "圏外"
+  ],
+  "en": "NO SIGNAL",
+  "category": "game"
+ },
+ {
+  "id": "d050",
+  "style": "dot",
+  "lines": [
+   "省エネ",
+   "モード"
+  ],
+  "en": "POWER SAVING MODE",
+  "category": "game"
+ },
+ {
+  "id": "d051",
+  "style": "hanko",
+  "lines": [
+   "筋トレ中"
+  ],
+  "en": "WORKING OUT",
+  "category": "life"
+ },
+ {
+  "id": "d052",
+  "style": "tate",
+  "lines": [
+   "サウナ"
+  ],
+  "en": "SAUNA",
+  "category": "life"
+ },
+ {
+  "id": "d053",
+  "style": "tate",
+  "lines": [
+   "温泉"
+  ],
+  "en": "ONSEN",
+  "category": "life"
+ },
+ {
+  "id": "d054",
+  "style": "tate",
+  "lines": [
+   "銭湯"
+  ],
+  "en": "SENTO",
+  "category": "life"
+ },
+ {
+  "id": "d055",
+  "style": "tate",
+  "lines": [
+   "平常心"
+  ],
+  "en": "CALM MIND",
+  "category": "kanji"
+ },
+ {
+  "id": "d056",
+  "style": "tate",
+  "lines": [
+   "晩酌"
+  ],
+  "en": "EVENING DRINK",
+  "category": "food"
+ },
+ {
+  "id": "d057",
+  "style": "hanko",
+  "lines": [
+   "本日",
+   "休業"
+  ],
+  "en": "CLOSED TODAY",
+  "category": "life"
+ },
+ {
+  "id": "d058",
+  "style": "tate",
+  "lines": [
+   "なんとか",
+   "なる"
+  ],
+  "en": "IT'LL BE FINE",
+  "category": "life"
+ },
+ {
+  "id": "d059",
+  "style": "yoko",
+  "lines": [
+   "まあ",
+   "いっか"
+  ],
+  "en": "OH WELL",
+  "category": "life"
+ },
+ {
+  "id": "d060",
+  "style": "yoko",
+  "lines": [
+   "明日から",
+   "本気出す"
+  ],
+  "en": "SERIOUS FROM TOMORROW",
+  "category": "work"
+ }
+]

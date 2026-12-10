@@ -1,0 +1,5 @@
+These fonts are from Google Fonts and licensed under the SIL Open Font License 1.1 (commercial use allowed, including printed goods).
+- Dela Gothic One (c) The Dela Gothic One Project Authors
+- DotGothic16 (c) The DotGothic16 Project Authors
+- Zen Maru Gothic (c) The Zen Project Authors
+https://openfontlicense.org
