@@ -35,10 +35,8 @@ jobs:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          X_TOKEN_KEY: ${{ secrets.X_TOKEN_KEY }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SLOT: ${{ github.event.inputs.slot }}
         run: |
@@ -48,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json
+          git add state.json $(ls x_token.enc 2>/dev/null)
           git diff --cached --quiet && exit 0
           git commit -m "sns: posted $(TZ=Asia/Tokyo date '+%F %H:%M')"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

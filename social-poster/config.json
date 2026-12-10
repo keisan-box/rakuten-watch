@@ -17,6 +17,7 @@
     "x": "intent"
   },
   "x_api_allow_links": false,
+  "x_client_id": "cVdyNGxCUzRhMVNjV0hFa2c0M0s6MTpjaQ",
 
   "schedule_note": "曜日ごとの夕方の投稿内容。0=月曜。朝は楽天の値下がり情報（データが無い日はプロンプト）。",
   "evening_by_weekday": ["prompt", "tool", "prompt", "tool", "prompt", "promo", "tool"],

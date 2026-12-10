@@ -7,7 +7,7 @@
 環境変数（GitHub Actions の Secrets に登録）
   BLUESKY_HANDLE, BLUESKY_APP_PASSWORD        Bluesky（アプリパスワード）
   THREADS_TOKEN                               Threads（長期アクセストークン）
-  X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET   X を api モードで使う場合
+  X_TOKEN_KEY, X_REFRESH_TOKEN（初回のみ）   X を api モードで使う場合（OAuth 2.0。client_id は config.json）
   GITHUB_TOKEN, GITHUB_REPOSITORY             X を intent モードで使う場合（Actionsが自動で渡す）
 
 スパム扱いを避けるためのルール（コードで強制）
@@ -17,14 +17,11 @@
   - 楽天の商品紹介には #PR を付ける（ステマ規制対応）
 """
 import argparse
-import base64
 import datetime as dt
 import hashlib
-import hmac
 import json
 import os
 import re
-import secrets
 import sys
 import time
 import urllib.error
@@ -313,21 +310,37 @@ def post_threads(text):
     return f"ok {r.get('id')}"
 
 
-def oauth1_header(method, url, ck, cs, tk, ts):
-    q = lambda s: urllib.parse.quote(s, safe="~")
-    p = {"oauth_consumer_key": ck, "oauth_nonce": secrets.token_hex(16), "oauth_signature_method": "HMAC-SHA1",
-         "oauth_timestamp": str(int(time.time())), "oauth_token": tk, "oauth_version": "1.0"}
-    base = "&".join([method, q(url), q("&".join(f"{q(k)}={q(v)}" for k, v in sorted(p.items())))])
-    p["oauth_signature"] = base64.b64encode(hmac.new(f"{q(cs)}&{q(ts)}".encode(), base.encode(), hashlib.sha1).digest()).decode()
-    return "OAuth " + ", ".join(f'{q(k)}="{q(v)}"' for k, v in sorted(p.items()))
+X_TOKEN_FILE = ROOT / "x_token.enc"
 
 
-def post_x_api(text):
-    keys = [os.environ.get(k) for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")]
-    if not all(keys):
-        return "skip: X_API_* 未設定"
-    url = "https://api.x.com/2/tweets"
-    r = http("POST", url, {"text": text}, {"Authorization": oauth1_header("POST", url, *keys)})
+def _openssl(args, data):
+    import subprocess
+    r = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-a", "-A",
+                        "-pass", "env:X_TOKEN_KEY"] + args, input=data.encode(), capture_output=True)
+    if r.returncode:
+        raise RuntimeError("openssl: " + r.stderr.decode()[:200])
+    return r.stdout.decode().strip()
+
+
+def post_x_api(text, client_id=""):
+    """X API（OAuth 2.0）。2026年12月以降に作ったアプリは OAuth 1.0a が使えないため、
+    リフレッシュトークンで毎回アクセストークンを取り直す。リフレッシュトークンは使うたびに新しくなるので、
+    X_TOKEN_KEY で暗号化して x_token.enc に保存し、ワークフローがコミットする（公開リポジトリでも中身は読めない）"""
+    client_id = os.environ.get("X_CLIENT_ID") or client_id
+    if not (client_id and os.environ.get("X_TOKEN_KEY")):
+        return "skip: X_CLIENT_ID / X_TOKEN_KEY 未設定"
+    if X_TOKEN_FILE.exists():
+        refresh = _openssl(["-d"], X_TOKEN_FILE.read_text().strip() + "\n")
+    else:
+        refresh = (os.environ.get("X_REFRESH_TOKEN") or "").strip()
+    if not refresh:
+        return "skip: X_REFRESH_TOKEN 未設定"
+    tok = http("POST", "https://api.x.com/2/oauth2/token",
+               {"grant_type": "refresh_token", "refresh_token": refresh, "client_id": client_id}, form=True)
+    if tok.get("refresh_token"):  # すぐ保存（このあと投稿に失敗しても次回使えるように）
+        X_TOKEN_FILE.write_text(_openssl([], tok["refresh_token"]) + "\n")
+    r = http("POST", "https://api.x.com/2/tweets", {"text": text},
+             {"Authorization": f"Bearer {tok['access_token']}"})
     return f"ok {r.get('data', {}).get('id')}"
 
 
@@ -384,7 +397,8 @@ def main():
     if plat.get("threads"):
         targets.append(("threads", fit(cands, "threads"), post_threads))
     if plat.get("x") == "api":
-        targets.append(("x", fit(cands, "x", cfg.get("x_api_allow_links", False)), post_x_api))
+        targets.append(("x", fit(cands, "x", cfg.get("x_api_allow_links", False)),
+                        lambda t: post_x_api(t, cfg.get("x_client_id", ""))))
     elif plat.get("x") == "intent":
         targets.append(("x", fit(cands, "x"), lambda t: post_x_intent(t, day, slot)))
 

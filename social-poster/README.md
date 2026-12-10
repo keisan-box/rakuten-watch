@@ -27,7 +27,7 @@ GitHub Actions で毎日2回（7:13 と 20:07、日本時間）自動で出し�
    - `config.json` の `bluesky_handle` にハンドル（設定済み: shigoto-ailab.bsky.social）、Secrets に `BLUESKY_APP_PASSWORD` を登録
 3. **X（intent方式）**：アカウント作成とプロフィール設定だけ。スマホに GitHub アプリを入れ、このリポジトリの通知をオンに
    - プロフィールのリンク欄には計算ツールサイトのトップ（他サイトにもリンクあり）を入れる
-   - api方式にする場合だけ：developer.x.com で開発者登録 → アプリ作成（権限 Read and write）→ クレジット購入と上限設定 → `X_API_KEY` `X_API_SECRET` `X_ACCESS_TOKEN` `X_ACCESS_SECRET` を登録
+   - api方式にする場合だけ：console.x.com で開発者登録 → アプリ（自動作成）の認証設定でネイティブアプリ・コールバック https://keisan-box.github.io/ → 「アクセストークン 生成」で出るリフレッシュトークンを Secret `X_REFRESH_TOKEN` に、任意の長いランダム文字列を `X_TOKEN_KEY` に登録 → クレジット購入と上限設定 → `config.json` の `x` を `"api"` に。2026年12月以降のアプリは OAuth 1.0a 不可のため OAuth 2.0 で、更新されたリフレッシュトークンは暗号化して `x_token.enc` に自動保存
 4. **Threads（任意）**：Meta for Developers でアプリ作成（Threads API）→ 長期アクセストークンを取得 → `THREADS_TOKEN` に登録。自動延長用に、このリポジトリの Secrets 書き込み権限つきの GitHub トークンを `GH_PAT` に登録 → `config.json` の `threads` を `true` に
 5. `config.json` の `links`：設定済み（BOOTHショップ、ツールサイト、楽天サイト）。ツールとゲームの一覧はツールサイトから毎回自動で読み込み
 6. Actions タブで `sns-post` を手動実行して動作確認 → 以後は毎日自動
