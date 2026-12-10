@@ -287,6 +287,8 @@ def post_bluesky(text, handle=""):
         return "skip: BLUESKY_HANDLE / BLUESKY_APP_PASSWORD 未設定"
     if not re.fullmatch(r"[a-z0-9]{4}(-[a-z0-9]{4}){3}", pw):  # 値そのものは出さず、形式だけ確認
         print(f"注意: BLUESKY_APP_PASSWORD がアプリパスワードの形式（xxxx-xxxx-xxxx-xxxx）ではありません（{len(pw)}文字）")
+    # 登録した値が意図どおりかを照合するための指紋（ハッシュの先頭8桁。値そのものは分からない）
+    print(f"bluesky: handle={handle} pw_fingerprint={hashlib.sha256(pw.encode()).hexdigest()[:8]}")
     s = http("POST", "https://bsky.social/xrpc/com.atproto.server.createSession", {"identifier": handle, "password": pw})
     rec = {"$type": "app.bsky.feed.post", "text": text, "langs": ["ja"],
            "createdAt": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")}
