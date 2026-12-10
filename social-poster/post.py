@@ -344,7 +344,8 @@ def post_x_intent(text, day, slot):
     label = "朝" if slot == "morning" else "夜"
     body = (f"### [▶ タップしてXで投稿する]({link})\n\n開いたら内容を確認して「ポスト」を押すだけです。\n\n"
             f"---\n{text}\n")
-    r = http("POST", api, {"title": f"X投稿 {day.month}/{day.day} {label}", "body": body, "labels": ["x-post"]}, gh)
+    r = http("POST", api, {"title": f"X投稿 {day.month}/{day.day} {label}", "body": body, "labels": ["x-post"],
+                                "assignees": [repo.split("/")[0]]}, gh)
     return f"ok issue #{r.get('number')}"
 
 
