@@ -14,7 +14,7 @@
   "platforms": {
     "bluesky": true,
     "threads": false,
-    "x": "intent"
+    "x": "api"
   },
   "x_api_allow_links": false,
   "x_client_id": "cVdyNGxCUzRhMVNjV0hFa2c0M0s6MTpjaQ",
