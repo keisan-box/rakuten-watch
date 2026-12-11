@@ -3,8 +3,8 @@ name: sns-post
 
 on:
   schedule:
-    - cron: "13 22 * * *"   # 毎朝 7:13 JST（楽天サイトの更新 6:17 の後）
-    - cron: "7 11 * * *"    # 毎晩 20:07 JST
+    - cron: "13 21 * * *"   # 毎朝 6:13 JST 指定（GitHubの混雑で実際は1時間ほど遅れ、7時台になる）
+    - cron: "7 10 * * *"    # 毎晩 19:07 JST 指定（実際は20時台）
   workflow_dispatch:
     inputs:
       slot:
