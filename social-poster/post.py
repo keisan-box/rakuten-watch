@@ -362,6 +362,41 @@ def post_x_intent(text, day, slot):
     return f"ok issue #{r.get('number')}"
 
 
+def notify_failure(results, day, slot):
+    """投稿に失敗した投稿先があれば GitHub Issue（ラベル sns-alert）で知らせる。
+    スマホのGitHubアプリとメールに通知が届く。開いたままのお知らせがあればコメントを足す"""
+    bad = {k: v for k, v in results.items() if str(v).startswith("error")}
+    tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (bad and tok and repo):
+        return
+    lines = []
+    for k, v in bad.items():
+        hint = ""
+        v_low = str(v).lower()
+        if k == "x" and ("http 402" in v_low or "credit" in v_low or "spend" in v_low or "payment" in v_low):
+            hint = ("→ **Xのクレジット残高切れ、または月の上限（スペンドキャップ）に達した可能性が高いです。**"
+                    "console.x.com の Billing でクレジットを追加するか、上限を見直してください。")
+        elif k == "x" and ("oauth2/token" in v_low or "invalid_request" in v_low or "http 401" in v_low):
+            hint = "→ Xのログイン情報（トークン）が無効になった可能性があります。Claudeに「Xのトークン切れ」と伝えてください。"
+        elif k == "bluesky" and "http 401" in v_low:
+            hint = "→ Blueskyのアプリパスワードが無効になった可能性があります。"
+        lines.append(f"- **{k}**: `{str(v)[:300]}`\n  {hint}".rstrip())
+    label = "朝" if slot == "morning" else "夜"
+    body = f"{day} {label}の自動投稿で失敗がありました。\n\n" + "\n".join(lines)
+    api = f"https://api.github.com/repos/{repo}/issues"
+    gh = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
+    try:
+        open_ = http("GET", f"{api}?state=open&labels=sns-alert&per_page=5", headers=gh)
+        if open_:
+            http("POST", f"{api}/{open_[0]['number']}/comments", {"body": body}, gh)
+        else:
+            http("POST", api, {"title": "⚠️ SNS自動投稿で失敗があります", "body": body,
+                               "labels": ["sns-alert"], "assignees": [repo.split("/")[0]]}, gh)
+        print("失敗のお知らせを Issue に出しました")
+    except Exception as e:
+        print(f"お知らせ Issue の作成に失敗: {e}")
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
@@ -421,6 +456,7 @@ def main():
         state["history"] = (state["history"] + [{"date": day.isoformat(), "slot": slot, "kind": kind,
                                                  "cands": cands, "results": results}])[-60:]
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    notify_failure(results, day, slot)
     if errors and errors == len(targets):
         sys.exit("すべての投稿先で失敗しました")
 
