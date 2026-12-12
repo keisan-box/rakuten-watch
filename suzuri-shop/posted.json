@@ -2,11 +2,29 @@
  "d001": {
   "material_id": 21674234,
   "products": 16,
-  "at": "2026-12-12"
+  "at": "2026-12-12",
+  "phone_hidden": true,
+  "phone_material_id": 21674330
  },
  "d002": {
   "material_id": 21674235,
   "products": 16,
-  "at": "2026-12-12"
+  "at": "2026-12-12",
+  "phone_hidden": true,
+  "phone_material_id": 21674333
+ },
+ "d003": {
+  "material_id": 21674335,
+  "products": 13,
+  "at": "2026-12-12",
+  "phone_hidden": true,
+  "phone_material_id": 21674336
+ },
+ "d004": {
+  "material_id": 21674339,
+  "products": 13,
+  "at": "2026-12-12",
+  "phone_hidden": true,
+  "phone_material_id": 21674341
  }
 }
