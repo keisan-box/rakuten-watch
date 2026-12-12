@@ -144,6 +144,21 @@ def promo_post(cfg, idx):
             f"コピペで使えるAIプロンプト集を、仕事・副業・家事・勉強など場面別に出しています。\n▶ {booth}"]
 
 
+def coconala_post(cfg, idx):
+    items = cfg.get("coconala_texts") or []
+    if not items:
+        return None
+    it = items[idx % len(items)]
+    url = it.get("url") or cfg["links"].get("coconala", "")
+    if not usable(url):
+        return None
+    t = it["text"]
+    first = t.split("\n")[0]
+    hint = "ココナラで「しごとAIラボ」と検索"
+    return [f"{t}\n\n▶ {url}\n（{hint}）", f"{first}\n\n▶ {url}\n（{hint}）",
+            f"{first}\n▶ {url}"]
+
+
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "sns-autopost/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -189,6 +204,8 @@ def strip_links(text):
         return text
     t = re.sub(r"\s*(▶|→)?\s*https?://\S+", "", text)
     t = re.sub(r"\n.*PDF$", "", t)
+    if "と検索" in t:  # ココナラ紹介など、検索で辿れる投稿はプロフィール誘導を付けない
+        return t.strip()
     return t.strip() + "\n（リンクはプロフィールから）"
 
 
@@ -232,6 +249,12 @@ def build(cfg, state, slot, day):
         kind = "prompt"
     else:
         kind = cfg["evening_by_weekday"][day.weekday()]
+    if kind == "coconala":
+        p = coconala_post(cfg, state.get("coconala", 0))
+        if p:
+            state["coconala"] = state.get("coconala", 0) + 1
+            return "coconala", p
+        kind = "prompt"
     if kind == "promo":
         p = promo_post(cfg, state["promo"])
         if p:
