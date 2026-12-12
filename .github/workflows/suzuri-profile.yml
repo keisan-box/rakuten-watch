@@ -1,0 +1,19 @@
+name: suzuri-profile
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: suzuri-shop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          SUZURI_TOKEN: ${{ secrets.SUZURI_TOKEN }}
+        run: python profile.py
