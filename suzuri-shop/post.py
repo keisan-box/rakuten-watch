@@ -81,16 +81,15 @@ def pick_products(items, names, published=True):
     return products
 
 
-def phone_texture(png_path):
-    """スマホケース用の縦長キャンバス（1:2）。文字が端で切れないよう中央に小さめに置く。"""
+def variant_texture(png_path, v):
+    """商品の形に合わせた専用キャンバス。デザインを縮小して中央付近に置き、端で切れないようにする。"""
     from io import BytesIO
     from PIL import Image
-    W, H = 1400, 2900
+    W, H = v["canvas"]
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = Image.open(png_path).convert("RGBA")
-    w = 1100
-    d = d.resize((w, w), Image.LANCZOS)
-    canvas.alpha_composite(d, ((W - w) // 2, int(H * 0.56 - w / 2)))
+    w = int(v["size"])
+    d = Image.open(png_path).convert("RGBA").resize((w, w), Image.LANCZOS)
+    canvas.alpha_composite(d, ((W - w) // 2, int(H * v.get("cy", 0.5) - w / 2)))
     buf = BytesIO()
     canvas.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
@@ -126,43 +125,49 @@ def main():
 
     queue = [pid for pid in phrases if pid not in posted and (ROOT / "designs" / f"{pid}.png").exists()]
     todo = queue[: int(cfg.get("per_day", 2))]
-    # スマホケース未対応の出品済みデザイン（初期の出品分）も直す
-    phone_fix = [pid for pid, v in posted.items() if not v.get("phone_material_id")]
+    variants = cfg.get("variants", [])
+
+    # 旧形式の記録を移行
+    for v in posted.values():
+        if v.get("phone_material_id"):
+            v.setdefault("variants", {})["phone"] = v.pop("phone_material_id")
+            v.pop("phone_hidden", None)
 
     items = []
     if not dry:
         items, _ = api("GET", "/items", token)
         items = items.get("items", items if isinstance(items, list) else [])
     main_products = pick_products(items, cfg.get("items", []))
-    phone_products = pick_products(items, cfg.get("phone_items", []))
-    phone_hidden = pick_products(items, cfg.get("phone_items", []), published=False)
 
-    def post_phone(pid):
+    def post_variant(pid, v, hide_in_main):
+        rec = posted[pid].setdefault("variants", {})
+        if v["key"] in rec:
+            return
         p = phrases[pid]
+        if dry:
+            print(f"[dry-run] {v['key']} {pid} {title_of(p)}{v['suffix']}")
+            return
+        if hide_in_main and posted[pid].get("material_id"):
+            api("PUT", f"/materials/{posted[pid]['material_id']}", token,
+                {"products": pick_products(items, v["items"], published=False)})
         body = {
-            "texture": data_uri(phone_texture(ROOT / "designs" / f"{pid}.png")),
-            "title": title_of(p) + "スマホケース",
+            "texture": data_uri(variant_texture(ROOT / "designs" / f"{pid}.png", v)),
+            "title": title_of(p) + v["suffix"],
             "description": description_of(p, cfg),
             "price": int(cfg.get("tribun", 300)),
-            "products": phone_products,
+            "products": pick_products(items, v["items"]),
         }
-        if dry:
-            print(f"[dry-run] phone {pid} {body['title']}")
-            return
         mid, n, _ = create_material(token, body)
-        posted[pid]["phone_material_id"] = mid
-        print(f"スマホケース {pid} → material {mid} / 商品 {n} 点")
+        rec[v["key"]] = mid
+        save(posted)
+        print(f"{v['suffix']} {pid} → material {mid} / 商品 {n} 点")
+        time.sleep(5)
 
     try:
-        for pid in phone_fix:
-            old = posted[pid].get("material_id")
-            if old and not posted[pid].get("phone_hidden") and not dry:
-                api("PUT", f"/materials/{old}", token, {"products": phone_hidden})
-                posted[pid]["phone_hidden"] = True
-                print(f"旧スマホケースを非公開 {pid} (material {old})")
-            post_phone(pid)
-            save(posted)
-            time.sleep(5)
+        # 出品済みデザインで、専用デザインがまだのものを直す（元の商品は非公開にする）
+        for pid in list(posted):
+            for v in variants:
+                post_variant(pid, v, hide_in_main=True)
 
         for pid in todo:
             p = phrases[pid]
@@ -177,13 +182,12 @@ def main():
                 print(f"[dry-run] {pid} {body['title']} / トリブン {body['price']}円")
                 continue
             mid, n, headers = create_material(token, body)
-            posted[pid] = {"material_id": mid, "products": n, "at": time.strftime("%Y-%m-%d"), "phone_hidden": True}
+            posted[pid] = {"material_id": mid, "products": n, "at": time.strftime("%Y-%m-%d"), "variants": {}}
             print(f"出品 {pid} {body['title']} → material {mid} / 商品 {n} 点")
             save(posted)
             time.sleep(5)
-            post_phone(pid)
-            save(posted)
-            time.sleep(5)
+            for v in variants:
+                post_variant(pid, v, hide_in_main=False)
     except urllib.error.HTTPError as e:
         print(f"失敗: HTTP {e.code} {e.read().decode(errors='replace')[:500]}")
         save(posted)

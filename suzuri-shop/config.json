@@ -13,13 +13,49 @@
     "sticker",
     "mug",
     "acrylic-keychain",
-    "can-badge",
-    "bucket-hat",
-    "towel-handkerchief"
+    "bucket-hat"
   ],
-  "phone_items": [
-    "smartphone-case",
-    "soft-clear-smartphone-case",
-    "android-smartphone-case"
+  "variants": [
+    {
+      "key": "phone",
+      "suffix": "スマホケース",
+      "items": [
+        "smartphone-case",
+        "soft-clear-smartphone-case",
+        "android-smartphone-case"
+      ],
+      "canvas": [
+        1400,
+        2900
+      ],
+      "size": 1100,
+      "cy": 0.56
+    },
+    {
+      "key": "round",
+      "suffix": "缶バッジ",
+      "items": [
+        "can-badge"
+      ],
+      "canvas": [
+        3000,
+        3000
+      ],
+      "size": 1950,
+      "cy": 0.5
+    },
+    {
+      "key": "towel",
+      "suffix": "タオルハンカチ",
+      "items": [
+        "towel-handkerchief"
+      ],
+      "canvas": [
+        3000,
+        3000
+      ],
+      "size": 2300,
+      "cy": 0.5
+    }
   ]
 }
