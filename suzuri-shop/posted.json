@@ -3,42 +3,80 @@
   "material_id": 21674234,
   "products": 16,
   "at": "2026-12-12",
-  "phone_hidden": true,
-  "phone_material_id": 21674330
+  "variants": {
+   "phone": 21674330,
+   "round": 21675547,
+   "towel": 21675552
+  }
  },
  "d002": {
   "material_id": 21674235,
   "products": 16,
   "at": "2026-12-12",
-  "phone_hidden": true,
-  "phone_material_id": 21674333
+  "variants": {
+   "phone": 21674333,
+   "round": 21675555,
+   "towel": 21675559
+  }
  },
  "d003": {
   "material_id": 21674335,
   "products": 13,
   "at": "2026-12-12",
-  "phone_hidden": true,
-  "phone_material_id": 21674336
+  "variants": {
+   "phone": 21674336,
+   "round": 21675567,
+   "towel": 21675569
+  }
  },
  "d004": {
   "material_id": 21674339,
   "products": 13,
   "at": "2026-12-12",
-  "phone_hidden": true,
-  "phone_material_id": 21674341
+  "variants": {
+   "phone": 21674341,
+   "round": 21675570,
+   "towel": 21675577
+  }
  },
  "d005": {
   "material_id": 21674857,
   "products": 13,
   "at": "2026-12-12",
-  "phone_hidden": true,
-  "phone_material_id": 21674860
+  "variants": {
+   "phone": 21674860,
+   "round": 21675582,
+   "towel": 21675584
+  }
  },
  "d006": {
   "material_id": 21674861,
   "products": 13,
   "at": "2026-12-12",
-  "phone_hidden": true,
-  "phone_material_id": 21674862
+  "variants": {
+   "phone": 21674862,
+   "round": 21675586,
+   "towel": 21675593
+  }
+ },
+ "d007": {
+  "material_id": 21675595,
+  "products": 11,
+  "at": "2026-12-12",
+  "variants": {
+   "phone": 21675597,
+   "round": 21675604,
+   "towel": 21675608
+  }
+ },
+ "d008": {
+  "material_id": 21675609,
+  "products": 11,
+  "at": "2026-12-12",
+  "variants": {
+   "phone": 21675613,
+   "round": 21675619,
+   "towel": 21675621
+  }
  }
 }
