@@ -123,7 +123,10 @@ def tool_post(t, cfg, cycle):
     base = cfg["links"].get("tools_site", "")
     url = f"{base.rstrip('/')}/{t['slug']}/" if usable(base) else ""
     tpl = GAME_TEMPLATES if t.get("kind") == "game" else TOOL_TEMPLATES
-    body = tpl[cycle % len(tpl)].format(h1=t["h1"], desc=t["desc"])
+    if t.get("sns"):  # tools.json に専用の紹介文があればそれを使う
+        body = t["sns"][cycle % len(t["sns"])]
+    else:
+        body = tpl[cycle % len(tpl)].format(h1=t["h1"], desc=t["desc"])
     tail = f"\n{url}" if url else ""
     first = t["desc"].split("。")[0] + "。"
     label = "無料ゲーム" if t.get("kind") == "game" else "無料ツール"
