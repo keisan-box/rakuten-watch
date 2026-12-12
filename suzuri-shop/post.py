@@ -59,9 +59,9 @@ def description_of(p, cfg):
     return "\n".join(l for l in lines if l)
 
 
-def pick_products(items, cfg):
-    """config の items（SUZURI のアイテム name）に一致するものを選び、白系の見本色を使う。"""
-    wanted = set(cfg.get("items", []))
+def pick_products(items, names, published=True):
+    """names（SUZURI のアイテム name）に一致するものを選び、白系の見本色を使う。"""
+    wanted = set(names)
     products = []
     for it in items:
         if wanted and it.get("name") not in wanted:
@@ -75,15 +75,43 @@ def pick_products(items, cfg):
         products.append({
             "itemId": it["id"],
             "exemplaryItemVariantId": v["id"],
-            "published": True,
+            "published": published,
             "resizeMode": "contain",
         })
     return products
 
 
+def phone_texture(png_path):
+    """スマホケース用の縦長キャンバス（1:2）。文字が端で切れないよう中央に小さめに置く。"""
+    from io import BytesIO
+    from PIL import Image
+    W, H = 1400, 2900
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = Image.open(png_path).convert("RGBA")
+    w = 1100
+    d = d.resize((w, w), Image.LANCZOS)
+    canvas.alpha_composite(d, ((W - w) // 2, int(H * 0.56 - w / 2)))
+    buf = BytesIO()
+    canvas.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def data_uri(png):
+    return "data:image/png;base64," + base64.b64encode(png).decode()
+
+
+def create_material(token, body):
+    res, headers = api("POST", "/materials", token, body)
+    return res.get("material", {}).get("id"), len(res.get("products", [])), headers
+
+
+def save(posted):
+    (ROOT / "posted.json").write_text(json.dumps(posted, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
     cfg = load("config.json", {})
-    phrases = load("phrases.json", [])
+    phrases = {p["id"]: p for p in load("phrases.json", [])}
     posted = load("posted.json", {})
     dry = "--dry-run" in sys.argv
     token = os.environ.get("SUZURI_TOKEN", "")
@@ -96,51 +124,70 @@ def main():
             print(it.get("id"), it.get("name"), it.get("humanizeName"))
         return
 
-    queue = [p for p in phrases if p["id"] not in posted and (ROOT / "designs" / f"{p['id']}.png").exists()]
-    if not queue:
-        print("出品待ちのデザインはありません。phrases.json に追加して render.py を実行してください。")
-        return
+    queue = [pid for pid in phrases if pid not in posted and (ROOT / "designs" / f"{pid}.png").exists()]
     todo = queue[: int(cfg.get("per_day", 2))]
+    # スマホケース未対応の出品済みデザイン（初期の出品分）も直す
+    phone_fix = [pid for pid, v in posted.items() if not v.get("phone_material_id")]
 
-    products = []
+    items = []
     if not dry:
         items, _ = api("GET", "/items", token)
         items = items.get("items", items if isinstance(items, list) else [])
-        products = pick_products(items, cfg)
-        print(f"対象アイテム {len(products)} 種")
+    main_products = pick_products(items, cfg.get("items", []))
+    phone_products = pick_products(items, cfg.get("phone_items", []))
+    phone_hidden = pick_products(items, cfg.get("phone_items", []), published=False)
 
-    for p in todo:
-        png = (ROOT / "designs" / f"{p['id']}.png").read_bytes()
+    def post_phone(pid):
+        p = phrases[pid]
         body = {
-            "texture": "data:image/png;base64," + base64.b64encode(png).decode(),
-            "title": title_of(p),
+            "texture": data_uri(phone_texture(ROOT / "designs" / f"{pid}.png")),
+            "title": title_of(p) + "スマホケース",
             "description": description_of(p, cfg),
             "price": int(cfg.get("tribun", 300)),
+            "products": phone_products,
         }
-        if products:
-            body["products"] = products
         if dry:
-            print(f"[dry-run] {p['id']} {body['title']} / トリブン {body['price']}円")
-            print("  " + body["description"].replace("\n", "\n  "))
-            continue
-        try:
-            res, headers = api("POST", "/materials", token, body)
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode(errors="replace")[:500]
-            print(f"失敗 {p['id']}: HTTP {e.code} {msg}")
-            if e.code in (401, 403, 429):
-                break  # 認証切れ・上限。翌日に再挑戦
-            continue
-        mat = res.get("material", {})
-        posted[p["id"]] = {
-            "material_id": mat.get("id"),
-            "products": len(res.get("products", [])),
-            "at": time.strftime("%Y-%m-%d"),
-        }
-        print(f"出品 {p['id']} {body['title']} → material {mat.get('id')} / 商品 {posted[p['id']]['products']} 点"
-              f" (残りAPI枠 {headers.get('X-Ratelimit-Remaining', '?')})")
-        (ROOT / "posted.json").write_text(json.dumps(posted, ensure_ascii=False, indent=1), encoding="utf-8")
-        time.sleep(5)
+            print(f"[dry-run] phone {pid} {body['title']}")
+            return
+        mid, n, _ = create_material(token, body)
+        posted[pid]["phone_material_id"] = mid
+        print(f"スマホケース {pid} → material {mid} / 商品 {n} 点")
+
+    try:
+        for pid in phone_fix:
+            old = posted[pid].get("material_id")
+            if old and not posted[pid].get("phone_hidden") and not dry:
+                api("PUT", f"/materials/{old}", token, {"products": phone_hidden})
+                posted[pid]["phone_hidden"] = True
+                print(f"旧スマホケースを非公開 {pid} (material {old})")
+            post_phone(pid)
+            save(posted)
+            time.sleep(5)
+
+        for pid in todo:
+            p = phrases[pid]
+            body = {
+                "texture": data_uri((ROOT / "designs" / f"{pid}.png").read_bytes()),
+                "title": title_of(p),
+                "description": description_of(p, cfg),
+                "price": int(cfg.get("tribun", 300)),
+                "products": main_products,
+            }
+            if dry:
+                print(f"[dry-run] {pid} {body['title']} / トリブン {body['price']}円")
+                continue
+            mid, n, headers = create_material(token, body)
+            posted[pid] = {"material_id": mid, "products": n, "at": time.strftime("%Y-%m-%d"), "phone_hidden": True}
+            print(f"出品 {pid} {body['title']} → material {mid} / 商品 {n} 点")
+            save(posted)
+            time.sleep(5)
+            post_phone(pid)
+            save(posted)
+            time.sleep(5)
+    except urllib.error.HTTPError as e:
+        print(f"失敗: HTTP {e.code} {e.read().decode(errors='replace')[:500]}")
+        save(posted)
+        sys.exit(1)
 
     print(f"出品待ち 残り {len(queue) - len(todo)} 件")
 

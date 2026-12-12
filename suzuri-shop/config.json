@@ -12,12 +12,14 @@
     "tote-bag",
     "sticker",
     "mug",
-    "smartphone-case",
-    "soft-clear-smartphone-case",
-    "android-smartphone-case",
     "acrylic-keychain",
     "can-badge",
     "bucket-hat",
     "towel-handkerchief"
+  ],
+  "phone_items": [
+    "smartphone-case",
+    "soft-clear-smartphone-case",
+    "android-smartphone-case"
   ]
 }
