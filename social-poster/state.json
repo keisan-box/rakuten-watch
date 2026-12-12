@@ -11,7 +11,7 @@
   "prompt": 0,
   "tool": 0
  },
- "promo": 0,
+ "promo": 1,
  "prompt_count": 3,
  "history": [
   {
@@ -66,6 +66,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4fx4ujo2k24",
     "x": "ok 2131445535483498906"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "slot": "evening",
+   "kind": "promo",
+   "cands": [
+    "AIに頼んでも「ありきたりな答え」しか返ってこない時は、指示に「役割・目的・条件・出力形式」の4つが入っているか見直すと変わります。\nこの4つで組んだプロンプト集を、仕事・副業・家事・勉強など場面別に出しています。\n\n▶ https://ai-prompt-work.booth.pm",
+    "AIに頼んでも「ありきたりな答え」しか返ってこない時は、指示に「役割・目的・条件・出力形式」の4つが入っているか見直すと変わります。\n\n▶ https://ai-prompt-work.booth.pm",
+    "コピペで使えるAIプロンプト集を、仕事・副業・家事・勉強など場面別に出しています。\n▶ https://ai-prompt-work.booth.pm"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4hr5c5mxa25",
+    "x": "ok 2131706804283335051"
    }
   }
  ]
