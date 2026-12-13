@@ -6,7 +6,9 @@
    "p3",
    "p4"
   ],
-  "tool": []
+  "tool": [
+   "kakeibo"
+  ]
  },
  "cycle": {
   "prompt": 0,
@@ -99,6 +101,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4iwwgth7d26",
     "x": "ok 2131876976692478260"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "slot": "evening",
+   "kind": "tool",
+   "cands": [
+    "レシートを撮るだけで、品目ごとに「食費」「日用品」へ自動で仕分けてくれる家計簿を作りました。\n無料・登録不要。写真はスマホの外に送られません。\nhttps://keisan-box.github.io/kakeibo/",
+    "かんたん家計簿の無料ツール。\nレシートを撮るだけで品目ごとに自動仕分けする無料の家計簿。\nhttps://keisan-box.github.io/kakeibo/",
+    "かんたん家計簿の無料ツール\nhttps://keisan-box.github.io/kakeibo/"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4kcjaidox2o",
+    "x": "ok 2132073277526868225"
    }
   }
  ]
