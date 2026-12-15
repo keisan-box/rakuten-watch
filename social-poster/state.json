@@ -10,7 +10,8 @@
    "p7"
   ],
   "tool": [
-   "kakeibo"
+   "kakeibo",
+   "moji-count"
   ]
  },
  "cycle": {
@@ -172,6 +173,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4nxhjovav2r",
     "x": "ok 2132599957576446346"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "slot": "evening",
+   "kind": "tool",
+   "cands": [
+    "文字数カウント、ブックマークしておくと地味に便利です。\n文章の文字数をリアルタイムで数えます。スペース・改行を除いた文字数、行数、原稿用紙換算、バイト数も表示。\n登録不要・無料で使えます。\nhttps://keisan-box.github.io/moji-count/",
+    "文字数カウントの無料ツール。\n文章の文字数をリアルタイムで数えます。\nhttps://keisan-box.github.io/moji-count/",
+    "文字数カウントの無料ツール\nhttps://keisan-box.github.io/moji-count/"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4pemrcfnj2g",
+    "x": "ok 2132803356888535121"
    }
   }
  ]
