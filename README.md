@@ -10,6 +10,11 @@
 - 日付ごとの記録ページが毎日1ページずつ増え、sitemap.xml / feed.xml も自動更新
 - 毎日のコミットがあるので、GitHub の「60日無活動で定期実行停止」にもかからない
 
+## 取得元の切り替え
+`config.json` の `"source"` を `"yahoo"` か `"rakuten"` にします（2026年12月時点は楽天ウェブサービスの新規アプリ登録が停止中のため yahoo）。
+- yahoo: シークレット `YAHOO_APP_ID`（Yahoo!デベロッパーネットワークのClient ID）。バリューコマースのアフィリエイトIDは `config.json` の `vc_affiliate_id` に入れる。
+- ジャンルは `yahoo_id`（Yahoo!ショッピングのカテゴリID）があるものだけ使われる。
+
 ## 初回セットアップ（1回だけ）
 1. 楽天ウェブサービス（https://webservice.rakuten.co.jp/ ）でアプリを登録し、アプリIDとアクセスキーを取得
 2. 楽天アフィリエイト（https://affiliate.rakuten.co.jp/ ）でアフィリエイトIDを確認
