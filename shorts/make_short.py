@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""楽天ランキングの前日差分データから、縦型ショート動画（1080x1920, 約30秒）を自動で作る。
+"""通販サイト（楽天市場 / Yahoo!ショッピング）の人気商品の前日差分データから、縦型ショート動画（1080x1920, 約30秒）を自動で作る。
 
 入力: ../data/latest.json（generate.py が毎朝保存する当日分と前日分）
 出力: out/<日付>.mp4 と out/<日付>.json（タイトル・説明文などのメタデータ）
@@ -34,6 +34,17 @@ JST = dt.timezone(dt.timedelta(hours=9))
 W, H, FPS = 1080, 1920, 30
 SR = 24000  # VOICEVOX の出力サンプリングレート
 
+# 取得元ごとの表記（../config.json の "source" で切り替わる）
+STORES = {
+    "rakuten": {"name": "楽天市場", "short": "楽天", "speak": "楽天", "rank": "ランキング",
+                "asp": "楽天アフィリエイト", "credit": "Supported by Rakuten Developers",
+                "tags": ["楽天", "楽天市場", "楽天ランキング"]},
+    "yahoo": {"name": "Yahoo!ショッピング", "short": "Yahoo!ショッピング", "speak": "ヤフーショッピング", "rank": "人気順",
+              "asp": "バリューコマース（Yahoo!ショッピングのアフィリエイト）", "credit": "Webサービス by Yahoo! JAPAN",
+              "tags": ["Yahooショッピング", "ヤフショ", "PayPay"]},
+}
+ST = STORES["rakuten"]
+
 # 色
 BG1, BG2 = (15, 23, 42), (30, 41, 59)
 ACCENT = (249, 115, 22)
@@ -62,7 +73,7 @@ def font(size):
 # ---------------------------------------------------------------- データ
 def clean_name(name, n=38):
     s = re.sub(r"[【\[［(（<＜《〔][^】\]］)）>＞》〕]*[】\]］)）>＞》〕]", " ", name)
-    s = re.sub(r"(送料無料|ポイント\d+倍|クーポン[^ ]*|楽天\d+位|ランキング\d*位?|あす楽|★+|☆+|\d+%OFF)", " ", s)
+    s = re.sub(r"(送料無料|ポイント\d+倍|クーポン[^ ]*|(?:楽天|ヤフー|Yahoo!?)\d+位|ランキング\d*位?|あす楽|★+|☆+|\d+%OFF)", " ", s)
     s = re.sub(r"\s+", " ", s).strip(" 　/｜|・-")
     return (s[:n] + "…") if len(s) > n else (s or name[:n])
 
@@ -192,25 +203,25 @@ def script(fmt, items, genre_name, day, cfg):
     if fmt == "drops":
         top = max(round(i["pct"] * 100) for i in items)
         title_lines = ["昨日より", "値下がりした", f"人気商品TOP{k}"]
-        intro = rnd.choice([f"{md}、楽天で値下がりした売れ筋トップ{k}！",
-                            f"楽天の売れ筋、昨日より安くなった商品トップ{k}なのだ。",
+        intro = rnd.choice([f"{md}、{ST['speak']}で値下がりした売れ筋トップ{k}！",
+                            f"{ST['speak']}の売れ筋、昨日より安くなった商品トップ{k}なのだ。",
                             f"{md}の値下がりチェック！最大{top}パーセントオフなのだ。"])
-        title = f"【{day.month}/{day.day}】楽天の売れ筋で値下がりした商品TOP{k}｜最大{top}%オフ #shorts"
+        title = f"【{day.month}/{day.day}】{ST['short']}の売れ筋で値下がりした商品TOP{k}｜最大{top}%オフ #shorts"
     elif fmt == "risers":
         title_lines = ["昨日から", "順位が急上昇", f"した商品TOP{k}"]
-        intro = rnd.choice([f"{md}、楽天で順位が急上昇した商品トップ{k}！",
-                            f"今、楽天で急に売れ始めた商品トップ{k}なのだ。"])
-        title = f"【{day.month}/{day.day}】楽天で今売れ始めた急上昇商品TOP{k} #shorts"
+        intro = rnd.choice([f"{md}、{ST['speak']}で順位が急上昇した商品トップ{k}！",
+                            f"今、{ST['speak']}で急に売れ始めた商品トップ{k}なのだ。"])
+        title = f"【{day.month}/{day.day}】{ST['short']}で今売れ始めた急上昇商品TOP{k} #shorts"
     elif fmt == "new":
         title_lines = ["今日", "ランキングに", "初登場した商品"]
-        intro = rnd.choice([f"{md}、楽天ランキングに初登場した商品なのだ。",
+        intro = rnd.choice([f"{md}、{ST['speak']}の{ST['rank']}上位に初登場した商品なのだ。",
                             f"今日ランキングに入ってきた注目商品なのだ。"])
-        title = f"【{day.month}/{day.day}】楽天ランキングに今日初登場した商品 #shorts"
+        title = f"【{day.month}/{day.day}】{ST['short']}の{ST['rank']}上位に今日初登場した商品 #shorts"
     else:
         title_lines = [f"{genre_name}", "今日の売れ筋", f"ベスト{k}"]
-        intro = rnd.choice([f"{md}、楽天の{short_genre(genre_name)}売れ筋ベスト{k}！",
+        intro = rnd.choice([f"{md}、{ST['speak']}の{short_genre(genre_name)}売れ筋ベスト{k}！",
                             f"今日の{short_genre(genre_name)}で一番売れてるのはどれ？"])
-        title = f"【{day.month}/{day.day}】楽天 {genre_name}の売れ筋ベスト{k} #shorts"
+        title = f"【{day.month}/{day.day}】{ST['short']} {genre_name}の売れ筋ベスト{k} #shorts"
 
     scenes = [{"kind": "intro", "say": intro, "lines": title_lines}]
     # カウントダウン形式（最後に1位）
@@ -222,7 +233,7 @@ def script(fmt, items, genre_name, day, cfg):
         elif fmt == "risers":
             say = f"ナンバー{pos}、{nm}。{it['prev_rank']}位から{it['rank']}位にアップ。"
         elif fmt == "new":
-            say = f"ナンバー{pos}、{short_genre(it['genre'])}で{it['rank']}位に初登場、{nm}。"
+            say = f"ナンバー{pos}、{short_genre(it['genre'])}の{ST['rank']}{it['rank']}位に初登場、{nm}。"
         else:
             move = ""
             if it.get("prev_rank") is None:
@@ -247,16 +258,16 @@ def script(fmt, items, genre_name, day, cfg):
             lines.append(f"{s['pos']}位 {clean_name(it['name'], 30)}（{it['genre']}）{it['price']:,}円")
     site = cfg.get("site_url") or ""
     desc = "\n".join([
-        f"{md}朝6時ごろの楽天市場ランキングを自動集計し、前日と比べて変化があった商品をまとめました。",
+        f"{md}朝6時ごろの{ST['name']}の{ST['rank']}を自動集計し、前日と比べて変化があった商品をまとめました。",
         "",
         *reversed(lines),
         "",
         (f"▼全ジャンルの値下がり・急上昇の一覧（毎朝更新）\n{site}\n" if site else ""),
-        "【PR】このチャンネルは楽天アフィリエイトを利用しています。価格・在庫は集計時点のもので、最新情報は販売ページでご確認ください。",
-        "データ: Supported by Rakuten Developers",
+        f"【PR】このチャンネルは{ST['asp']}を利用しています。価格・在庫は集計時点のもので、最新情報は販売ページでご確認ください。",
+        f"データ: {ST['credit']}",
         f"ナレーション: {cfg['speaker_credit']}",
         "",
-        " ".join("#" + t for t in cfg["hashtags"]),
+        " ".join("#" + t for t in ST["tags"] + cfg["hashtags"]),
     ])
     return scenes, title[:100], desc[:4900]
 
@@ -343,9 +354,10 @@ def fetch_image(url, cache):
         return None
     if url in cache:
         return cache[url]
-    big = re.sub(r"_ex=\d+x\d+", "_ex=500x500", url)
+    big = re.sub(r"_ex=\d+x\d+", "_ex=500x500", url)  # 楽天の画像は大きいサイズを指定できる
+    big = re.sub(r"(yimg\.jp/i/)[a-m]/", r"\1n/", big)  # Yahoo!ショッピングの画像は n が 600px
     img = None
-    for u in (big, url):
+    for u in dict.fromkeys((big, url)):
         try:
             req = urllib.request.Request(u, headers={"User-Agent": "daily-ranking-shorts/1.0"})
             with urllib.request.urlopen(req, timeout=20) as r:
@@ -377,7 +389,7 @@ def product_box(it, size, cfg, cache):
 
 def footer(d, day, total_scenes, idx):
     f = font(30)
-    center(d, 1490, f"PR｜楽天市場ランキングを自動集計（{day.month}/{day.day} 朝時点）", f, MUTED)
+    center(d, 1490, f"PR｜{ST['name']}の{ST['rank']}を自動集計（{day.month}/{day.day} 朝時点）", f, MUTED)
     # シーンの進み具合（ドット）
     n = total_scenes
     x0 = W / 2 - (n - 1) * 15
@@ -418,7 +430,7 @@ def render_scene(sc, fmt, day, idx, total, t, cfg, cache, genre_name):
             col = ACCENT if k == len(sc["lines"]) - 1 else WHITE
             if ak > 0:
                 center(d, y, ln, f, col)
-        center(d, 1000, "楽天市場の売れ筋を前日と比べて自動集計", font(40), MUTED)
+        center(d, 1000, f"{ST['name']}の売れ筋を前日と比べて自動集計", font(40), MUTED)
     elif sc["kind"] == "outro":
         f = font(80)
         center(d, 420 + dy, "全ジャンルの一覧は", f, WHITE)
@@ -486,9 +498,10 @@ def render_scene(sc, fmt, day, idx, total, t, cfg, cache, genre_name):
 
 # ---------------------------------------------------------------- 書き出し
 def build(fmt_pref, demo, outdir):
-    global BG
+    global BG, ST
     cfg = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
-    data, genres, _ = load_data(demo)
+    data, genres, cfg_site = load_data(demo)
+    ST = STORES.get(cfg_site.get("source", "rakuten"), STORES["rakuten"])
     day = dt.date.fromisoformat(data["date"])
     if fmt_pref is None:
         fmt_pref = cfg["weekday_formats"][day.weekday()]
@@ -558,7 +571,7 @@ def build(fmt_pref, demo, outdir):
         sys.exit("ffmpeg に失敗しました")
     wav_path.unlink()
 
-    tags = cfg["hashtags"] + ["楽天ランキング", "Shorts"]
+    tags = ST["tags"] + cfg["hashtags"] + ["Shorts"]
     meta = {"date": day.isoformat(), "format": fmt, "title": title, "description": desc, "tags": tags,
             "duration": round(total, 1), "file": mp4.name, "narration": use_tts}
     stem.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -1,5 +1,5 @@
 {
-  "channel_name": "毎朝の楽天値下がりウォッチ",
+  "channel_name": "毎朝の値下がりウォッチ",
   "site_url": "https://keisan-box.github.io/rakuten-watch/",
   "voicevox_url": "http://localhost:50021",
   "speaker_id": 3,
@@ -19,10 +19,9 @@
     "spotlight"
   ],
   "hashtags": [
-    "楽天",
-    "楽天市場",
     "値下がり",
     "お買い得",
-    "売れ筋ランキング"
+    "売れ筋ランキング",
+    "通販"
   ]
 }
