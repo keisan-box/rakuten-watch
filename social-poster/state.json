@@ -207,6 +207,21 @@
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4qih7ymam2f",
     "x": "ok 2132964706516082789"
    }
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "evening",
+   "kind": "coconala",
+   "cands": [
+    "Excelやスプレッドシートの「この作業、関数でできないかな？」を代わりに作ります。\nやりたいことと表の形を書くだけ。使い方メモ付きでお渡しします。\n\n▶ https://coconala.com/services/4577853\n（ココナラで「しごとAIラボ」と検索）",
+    "Excelやスプレッドシートの「この作業、関数でできないかな？」を代わりに作ります。\n\n▶ https://coconala.com/services/4577853\n（ココナラで「しごとAIラボ」と検索）",
+    "Excelやスプレッドシートの「この作業、関数でできないかな？」を代わりに作ります。\n▶ https://coconala.com/services/4577853"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4rs7wflci2c",
+    "x": "ok 2133152830600933716"
+   }
   }
- ]
+ ],
+ "coconala": 1
 }
