@@ -13,7 +13,8 @@
   ],
   "tool": [
    "kakeibo",
-   "moji-count"
+   "moji-count",
+   "wareki"
   ]
  },
  "cycle": {
@@ -239,6 +240,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4swrcbews2r",
     "x": "ok 2133317404788736292"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "slot": "evening",
+   "kind": "tool",
+   "cands": [
+    "和暦⇔西暦 変換、ブックマークしておくと地味に便利です。\n西暦と和暦（明治・大正・昭和・平成・令和）を相互変換。干支と今年の年齢も同時に表示します。\n登録不要・無料で使えます。\nhttps://keisan-box.github.io/wareki/",
+    "和暦⇔西暦 変換の無料ツール。\n西暦と和暦（明治・大正・昭和・平成・令和）を相互変換。\nhttps://keisan-box.github.io/wareki/",
+    "和暦⇔西暦 変換の無料ツール\nhttps://keisan-box.github.io/wareki/"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4ucbwjew62d",
+    "x": "ok 2133513400403509638"
    }
   }
  ],
