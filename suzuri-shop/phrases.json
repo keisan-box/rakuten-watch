@@ -198,6 +198,101 @@
   "category": "food"
  },
  {
+  "id": "d061",
+  "style": "tate",
+  "lines": [
+   "謹賀新年"
+  ],
+  "en": "HAPPY NEW YEAR",
+  "category": "kanji"
+ },
+ {
+  "id": "d062",
+  "style": "yoko",
+  "lines": [
+   "2027年も",
+   "ゆるく",
+   "いこう"
+  ],
+  "en": "TAKE IT EASY IN 2027",
+  "category": "life"
+ },
+ {
+  "id": "d063",
+  "style": "tate",
+  "lines": [
+   "寝正月"
+  ],
+  "en": "NEW YEAR NAP",
+  "category": "life"
+ },
+ {
+  "id": "d064",
+  "style": "hanko",
+  "lines": [
+   "正月休み",
+   "延長希望"
+  ],
+  "en": "EXTEND MY NEW YEAR BREAK",
+  "category": "work"
+ },
+ {
+  "id": "d065",
+  "style": "tate",
+  "lines": [
+   "こたつ"
+  ],
+  "en": "KOTATSU",
+  "category": "life"
+ },
+ {
+  "id": "d066",
+  "style": "tate",
+  "lines": [
+   "みかん"
+  ],
+  "en": "MIKAN",
+  "category": "food"
+ },
+ {
+  "id": "d067",
+  "style": "tate",
+  "lines": [
+   "鍋"
+  ],
+  "en": "NABE / HOT POT",
+  "category": "food"
+ },
+ {
+  "id": "d068",
+  "style": "tate",
+  "lines": [
+   "おでん"
+  ],
+  "en": "ODEN",
+  "category": "food"
+ },
+ {
+  "id": "d069",
+  "style": "yoko",
+  "lines": [
+   "寒いので",
+   "帰ります"
+  ],
+  "en": "TOO COLD, GOING HOME",
+  "category": "life"
+ },
+ {
+  "id": "d070",
+  "style": "dot",
+  "lines": [
+   "防寒モード",
+   "ON"
+  ],
+  "en": "COLD DEFENSE MODE",
+  "category": "game"
+ },
+ {
   "id": "d021",
   "style": "yoko",
   "lines": [
@@ -574,5 +669,476 @@
   ],
   "en": "SERIOUS FROM TOMORROW",
   "category": "work"
+ },
+ {
+  "id": "d071",
+  "style": "yoko",
+  "lines": [
+   "それ",
+   "メールで",
+   "よくない？"
+  ],
+  "en": "COULD'VE BEEN AN EMAIL",
+  "category": "work"
+ },
+ {
+  "id": "d072",
+  "style": "yoko",
+  "lines": [
+   "前向きに",
+   "検討します"
+  ],
+  "en": "WILL CONSIDER IT",
+  "category": "work"
+ },
+ {
+  "id": "d073",
+  "style": "yoko",
+  "lines": [
+   "持ち帰って",
+   "検討します"
+  ],
+  "en": "LET ME TAKE IT BACK",
+  "category": "work"
+ },
+ {
+  "id": "d074",
+  "style": "tate",
+  "lines": [
+   "金曜日"
+  ],
+  "en": "FRIDAY",
+  "category": "work"
+ },
+ {
+  "id": "d075",
+  "style": "hanko",
+  "lines": [
+   "給料日",
+   "待機中"
+  ],
+  "en": "WAITING FOR PAYDAY",
+  "category": "work"
+ },
+ {
+  "id": "d076",
+  "style": "dot",
+  "lines": [
+   "会議中"
+  ],
+  "en": "IN A MEETING",
+  "category": "game"
+ },
+ {
+  "id": "d077",
+  "style": "dot",
+  "lines": [
+   "残業",
+   "回避成功"
+  ],
+  "en": "OVERTIME AVOIDED",
+  "category": "game"
+ },
+ {
+  "id": "d078",
+  "style": "yoko",
+  "lines": [
+   "仕事は",
+   "ほどほどに"
+  ],
+  "en": "WORK IN MODERATION",
+  "category": "work"
+ },
+ {
+  "id": "d079",
+  "style": "hanko",
+  "lines": [
+   "承認済"
+  ],
+  "en": "APPROVED",
+  "category": "work"
+ },
+ {
+  "id": "d080",
+  "style": "hanko",
+  "lines": [
+   "確認中"
+  ],
+  "en": "UNDER REVIEW",
+  "category": "work"
+ },
+ {
+  "id": "d081",
+  "style": "hanko",
+  "lines": [
+   "外出中"
+  ],
+  "en": "OUT OF OFFICE",
+  "category": "work"
+ },
+ {
+  "id": "d082",
+  "style": "tate",
+  "lines": [
+   "昼寝"
+  ],
+  "en": "NAP",
+  "category": "life"
+ },
+ {
+  "id": "d083",
+  "style": "tate",
+  "lines": [
+   "散歩"
+  ],
+  "en": "STROLL",
+  "category": "life"
+ },
+ {
+  "id": "d084",
+  "style": "yoko",
+  "lines": [
+   "帰って",
+   "寝たい"
+  ],
+  "en": "HOME. BED. NOW.",
+  "category": "life"
+ },
+ {
+  "id": "d085",
+  "style": "yoko",
+  "lines": [
+   "低気圧に",
+   "負けました"
+  ],
+  "en": "DEFEATED BY LOW PRESSURE",
+  "category": "life"
+ },
+ {
+  "id": "d086",
+  "style": "hanko",
+  "lines": [
+   "早寝早起き",
+   "練習中"
+  ],
+  "en": "PRACTICING EARLY TO BED",
+  "category": "life"
+ },
+ {
+  "id": "d087",
+  "style": "tate",
+  "lines": [
+   "自由"
+  ],
+  "en": "FREEDOM",
+  "category": "kanji"
+ },
+ {
+  "id": "d088",
+  "style": "tate",
+  "lines": [
+   "休日"
+  ],
+  "en": "DAY OFF",
+  "category": "life"
+ },
+ {
+  "id": "d089",
+  "style": "yoko",
+  "lines": [
+   "たぶん",
+   "大丈夫"
+  ],
+  "en": "PROBABLY FINE",
+  "category": "life"
+ },
+ {
+  "id": "d090",
+  "style": "yoko",
+  "lines": [
+   "家が",
+   "好きです"
+  ],
+  "en": "I LIKE BEING HOME",
+  "category": "life"
+ },
+ {
+  "id": "d091",
+  "style": "hanko",
+  "lines": [
+   "インドア派"
+  ],
+  "en": "INDOOR PERSON",
+  "category": "life"
+ },
+ {
+  "id": "d092",
+  "style": "dot",
+  "lines": [
+   "冒険は",
+   "明日から"
+  ],
+  "en": "ADVENTURE STARTS TOMORROW",
+  "category": "game"
+ },
+ {
+  "id": "d093",
+  "style": "dot",
+  "lines": [
+   "やる気",
+   "チャージ中"
+  ],
+  "en": "CHARGING MOTIVATION",
+  "category": "game"
+ },
+ {
+  "id": "d094",
+  "style": "dot",
+  "lines": [
+   "経験値",
+   "+1"
+  ],
+  "en": "EXP +1",
+  "category": "game"
+ },
+ {
+  "id": "d095",
+  "style": "dot",
+  "lines": [
+   "休憩",
+   "ポイント"
+  ],
+  "en": "REST POINT",
+  "category": "game"
+ },
+ {
+  "id": "d096",
+  "style": "tate",
+  "lines": [
+   "唐揚げ"
+  ],
+  "en": "KARAAGE",
+  "category": "food"
+ },
+ {
+  "id": "d097",
+  "style": "tate",
+  "lines": [
+   "たこ焼き"
+  ],
+  "en": "TAKOYAKI",
+  "category": "food"
+ },
+ {
+  "id": "d098",
+  "style": "tate",
+  "lines": [
+   "団子"
+  ],
+  "en": "DANGO",
+  "category": "food"
+ },
+ {
+  "id": "d099",
+  "style": "tate",
+  "lines": [
+   "味噌汁"
+  ],
+  "en": "MISO SOUP",
+  "category": "food"
+ },
+ {
+  "id": "d100",
+  "style": "tate",
+  "lines": [
+   "納豆"
+  ],
+  "en": "NATTO",
+  "category": "food"
+ },
+ {
+  "id": "d101",
+  "style": "tate",
+  "lines": [
+   "うどん"
+  ],
+  "en": "UDON",
+  "category": "food"
+ },
+ {
+  "id": "d102",
+  "style": "tate",
+  "lines": [
+   "蕎麦"
+  ],
+  "en": "SOBA",
+  "category": "food"
+ },
+ {
+  "id": "d103",
+  "style": "tate",
+  "lines": [
+   "焼肉"
+  ],
+  "en": "YAKINIKU",
+  "category": "food"
+ },
+ {
+  "id": "d104",
+  "style": "yoko",
+  "lines": [
+   "炭水化物は",
+   "正義"
+  ],
+  "en": "CARBS ARE JUSTICE",
+  "category": "food"
+ },
+ {
+  "id": "d105",
+  "style": "hanko",
+  "lines": [
+   "カレー部"
+  ],
+  "en": "CURRY CLUB",
+  "category": "food"
+ },
+ {
+  "id": "d106",
+  "style": "hanko",
+  "lines": [
+   "甘党"
+  ],
+  "en": "SWEET TOOTH",
+  "category": "food"
+ },
+ {
+  "id": "d107",
+  "style": "tate",
+  "lines": [
+   "珈琲"
+  ],
+  "en": "COFFEE",
+  "category": "food"
+ },
+ {
+  "id": "d108",
+  "style": "tate",
+  "lines": [
+   "緑茶"
+  ],
+  "en": "GREEN TEA",
+  "category": "food"
+ },
+ {
+  "id": "d109",
+  "style": "tate",
+  "lines": [
+   "犬"
+  ],
+  "en": "INU / DOG",
+  "category": "animal"
+ },
+ {
+  "id": "d110",
+  "style": "tate",
+  "lines": [
+   "猫背"
+  ],
+  "en": "NEKOZE / SLOUCH",
+  "category": "animal"
+ },
+ {
+  "id": "d111",
+  "style": "yoko",
+  "lines": [
+   "猫の手も",
+   "借りたい"
+  ],
+  "en": "I NEED A CAT'S PAW",
+  "category": "animal"
+ },
+ {
+  "id": "d112",
+  "style": "hanko",
+  "lines": [
+   "猫優先"
+  ],
+  "en": "CATS FIRST",
+  "category": "animal"
+ },
+ {
+  "id": "d113",
+  "style": "tate",
+  "lines": [
+   "侍"
+  ],
+  "en": "SAMURAI",
+  "category": "kanji"
+ },
+ {
+  "id": "d114",
+  "style": "tate",
+  "lines": [
+   "忍者"
+  ],
+  "en": "NINJA",
+  "category": "kanji"
+ },
+ {
+  "id": "d115",
+  "style": "tate",
+  "lines": [
+   "一生懸命"
+  ],
+  "en": "DO YOUR BEST",
+  "category": "kanji"
+ },
+ {
+  "id": "d116",
+  "style": "tate",
+  "lines": [
+   "初心忘る",
+   "べからず"
+  ],
+  "en": "KEEP A BEGINNER'S MIND",
+  "category": "kanji"
+ },
+ {
+  "id": "d117",
+  "style": "tate",
+  "lines": [
+   "明鏡止水"
+  ],
+  "en": "CALM AS STILL WATER",
+  "category": "kanji"
+ },
+ {
+  "id": "d118",
+  "style": "tate",
+  "lines": [
+   "笑う門には",
+   "福来たる"
+  ],
+  "en": "LAUGHTER BRINGS LUCK",
+  "category": "kanji"
+ },
+ {
+  "id": "d119",
+  "style": "yoko",
+  "lines": [
+   "推しは",
+   "健康に良い"
+  ],
+  "en": "MY FAVE IS GOOD FOR MY HEALTH",
+  "category": "oshi"
+ },
+ {
+  "id": "d120",
+  "style": "hanko",
+  "lines": [
+   "推し活中"
+  ],
+  "en": "OSHIKATSU IN PROGRESS",
+  "category": "oshi"
  }
 ]
