@@ -24,7 +24,7 @@
   "prompt": 0,
   "tool": 0
  },
- "promo": 1,
+ "promo": 2,
  "prompt_count": 12,
  "history": [
   {
@@ -311,6 +311,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4xxj6uhye2q",
     "x": "ok 2134041343500447924"
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "slot": "evening",
+   "kind": "promo",
+   "cands": [
+    "【 】を書き換えて貼るだけで使えるAIプロンプト集を作っています。\n仕事のメール、フリーランスの事務、Excel、転職活動、資格の勉強など。どれもChatGPT・Claude・Geminiで使えます。\n\n▶ https://ai-prompt-work.booth.pm",
+    "【 】を書き換えて貼るだけで使えるAIプロンプト集を作っています。\n\n▶ https://ai-prompt-work.booth.pm",
+    "コピペで使えるAIプロンプト集を、仕事・副業・家事・勉強など場面別に出しています。\n▶ https://ai-prompt-work.booth.pm"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n4zcnqowna2g",
+    "x": "ok 2134235639616794988"
    }
   }
  ],
