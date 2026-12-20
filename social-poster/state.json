@@ -18,7 +18,8 @@
   "tool": [
    "kakeibo",
    "moji-count",
-   "wareki"
+   "wareki",
+   "age"
   ]
  },
  "cycle": {
@@ -344,6 +345,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n52hr4bzux2g",
     "x": "ok 2134402746186867174"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "evening",
+   "kind": "tool",
+   "cands": [
+    "年齢計算、ブックマークしておくと地味に便利です。\n生年月日から満年齢・数え年・生まれてからの日数、指定日時点の年齢を計算します。\n登録不要・無料で使えます。\nhttps://keisan-box.github.io/age/",
+    "年齢計算の無料ツール。\n生年月日から満年齢・数え年・生まれてからの日数、指定日時点の年齢を計算します。\nhttps://keisan-box.github.io/age/",
+    "年齢計算の無料ツール\nhttps://keisan-box.github.io/age/"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n53t5wkzda2i",
+    "x": "ok 2134598205463801995"
    }
   }
  ],
