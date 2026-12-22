@@ -22,7 +22,8 @@
    "kakeibo",
    "moji-count",
    "wareki",
-   "age"
+   "age",
+   "days"
   ]
  },
  "cycle": {
@@ -416,6 +417,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n57j7hvnbr2b",
     "x": "ok 2135129846896279952"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "evening",
+   "kind": "tool",
+   "cands": [
+    "日数計算、ブックマークしておくと地味に便利です。\n2つの日付の間の日数、○日後・○日前の日付、営業日（土日除く）を計算します。\n登録不要・無料で使えます。\nhttps://keisan-box.github.io/days/",
+    "日数計算の無料ツール。\n2つの日付の間の日数、○日後・○日前の日付、営業日（土日除く）を計算します。\nhttps://keisan-box.github.io/days/",
+    "日数計算の無料ツール\nhttps://keisan-box.github.io/days/"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5auujgtyd2q",
+    "x": "ok 2135326463884771746"
    }
   }
  ],
