@@ -451,7 +451,21 @@
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5bzij5fve2e",
     "x": "ok 2135491407074758900"
    }
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "evening",
+   "kind": "coconala",
+   "cands": [
+    "あなたの業務に合わせたAIプロンプトを5本作ります。\nChatGPT・Claude・Geminiで使えて、入力例・出力例つき。毎回の指示を考える手間がなくなります。\n\n▶ https://coconala.com/services/4577873\n（ココナラで「しごとAIラボ」と検索）",
+    "あなたの業務に合わせたAIプロンプトを5本作ります。\n\n▶ https://coconala.com/services/4577873\n（ココナラで「しごとAIラボ」と検索）",
+    "あなたの業務に合わせたAIプロンプトを5本作ります。\n▶ https://coconala.com/services/4577873"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5dff4sfgp2t",
+    "x": "ok 2135689088929861826"
+   }
   }
  ],
- "coconala": 1
+ "coconala": 2
 }
