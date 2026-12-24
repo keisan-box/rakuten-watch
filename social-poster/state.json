@@ -25,7 +25,8 @@
    "moji-count",
    "wareki",
    "age",
-   "days"
+   "days",
+   "tax"
   ]
  },
  "cycle": {
@@ -483,6 +484,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5ejz5stcu23",
     "x": "ok 2135854037694083531"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "slot": "evening",
+   "kind": "tool",
+   "cands": [
+    "消費税計算、ブックマークしておくと地味に便利です。\n税抜価格から税込価格、税込価格から税抜価格を計算。10%・軽減税率8%、端数処理の選択に対応。\n登録不要・無料で使えます。\nhttps://keisan-box.github.io/tax/",
+    "消費税計算の無料ツール。\n税抜価格から税込価格、税込価格から税抜価格を計算。\nhttps://keisan-box.github.io/tax/",
+    "消費税計算の無料ツール\nhttps://keisan-box.github.io/tax/"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5fw42wzbq2h",
+    "x": "ok 2136052605914595573"
    }
   }
  ],
