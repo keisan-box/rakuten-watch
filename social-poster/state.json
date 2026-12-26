@@ -36,7 +36,7 @@
   "prompt": 0,
   "tool": 0
  },
- "promo": 2,
+ "promo": 3,
  "prompt_count": 21,
  "history": [
   {
@@ -555,6 +555,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5jkshrnci2x",
     "x": "ok 2136578176080126174"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "evening",
+   "kind": "promo",
+   "cands": [
+    "「お断りメール」「議事録の整形」「見積もりの文面」など、毎週のように使うAIプロンプトを場面別のPDFにまとめています。どれにも「もう一押し」の追加指示つきです。\n\n▶ https://ai-prompt-work.booth.pm",
+    "「お断りメール」「議事録の整形」「見積もりの文面」など、毎週のように使うAIプロンプトを場面別のPDFにまとめています。どれにも「もう一押し」の追加指示つきです。\n\n▶ https://ai-prompt-work.booth.pm",
+    "コピペで使えるAIプロンプト集を、仕事・副業・家事・勉強など場面別に出しています。\n▶ https://ai-prompt-work.booth.pm"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5kvyul6nu2r",
+    "x": "ok 2136772731756556630"
    }
   }
  ],
