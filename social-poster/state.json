@@ -34,7 +34,8 @@
    "age",
    "days",
    "tax",
-   "percent"
+   "percent",
+   "warikan"
   ]
  },
  "cycle": {
@@ -660,6 +661,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5r4digabh2e",
     "x": "ok 2137665938849751487"
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "evening",
+   "kind": "tool",
+   "cands": [
+    "割り勘計算、ブックマークしておくと地味に便利です。\n合計金額と人数から1人あたりの金額を計算。100円単位の切り上げや、多めに払う人の設定もできます。\n登録不要・無料で使えます。\nhttps://keisan-box.github.io/warikan/",
+    "割り勘計算の無料ツール。\n合計金額と人数から1人あたりの金額を計算。\nhttps://keisan-box.github.io/warikan/",
+    "割り勘計算の無料ツール\nhttps://keisan-box.github.io/warikan/"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5sidxm65z2s",
+    "x": "ok 2137864164596920803"
    }
   }
  ],
