@@ -695,7 +695,21 @@
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5tmw4l7fc2r",
     "x": "ok 2138028848818348445"
    }
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "evening",
+   "kind": "coconala",
+   "cands": [
+    "お詫び・催促・お断り…言いにくいビジネス文面を作ります。\n状況を書くだけで、丁寧め・やわらかめの2案と件名案をお届けします。\n\n▶ https://coconala.com/services/4577891\n（ココナラで「しごとAIラボ」と検索）",
+    "お詫び・催促・お断り…言いにくいビジネス文面を作ります。\n\n▶ https://coconala.com/services/4577891\n（ココナラで「しごとAIラボ」と検索）",
+    "お詫び・催促・お断り…言いにくいビジネス文面を作ります。\n▶ https://coconala.com/services/4577891"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5uykec2dt2d",
+    "x": "ok 2138225352610849025"
+   }
   }
  ],
- "coconala": 2
+ "coconala": 3
 }
