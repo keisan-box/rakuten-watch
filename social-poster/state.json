@@ -37,7 +37,8 @@
    "days",
    "tax",
    "percent",
-   "warikan"
+   "warikan",
+   "loan"
   ]
  },
  "cycle": {
@@ -727,6 +728,20 @@
    "results": {
     "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5wedj25gd2k",
     "x": "ok 2138422546257105142"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "evening",
+   "kind": "tool",
+   "cands": [
+    "ローン返済シミュレーション、ブックマークしておくと地味に便利です。\n借入額・金利・返済期間から毎月の返済額、総返済額、利息の合計を計算します。住宅ローン・自動車ローンに。\n登録不要・無料で使えます。\nhttps://keisan-box.github.io/loan/",
+    "ローン返済シミュレーションの無料ツール。\n借入額・金利・返済期間から毎月の返済額、総返済額、利息の合計を計算します。\nhttps://keisan-box.github.io/loan/",
+    "ローン返済シミュレーションの無料ツール\nhttps://keisan-box.github.io/loan/"
+   ],
+   "results": {
+    "bluesky": "ok at://did:plc:2aiuvyloatdbzeamyfyh6hri/app.bsky.feed.post/3n5xj4uxw2v2c",
+    "x": "ok 2138588246560977262"
    }
   }
  ],
