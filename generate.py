@@ -97,12 +97,12 @@ def fetch_genre(genre_id, app_id, access_key, affiliate_id, limit, site_url=""):
 
 
 def fetch_genre_yahoo(category_id, app_id, vc_id, limit):
-    params = {"appid": app_id, "genre_category_id": category_id, "sort": "-score",
+    params = {"appid": app_id.strip(), "genre_category_id": category_id, "sort": "-score",
               "results": str(min(limit, 100)), "in_stock": "true"}
     if vc_id:
         params.update({"affiliate_type": "vc", "affiliate_id": vc_id})
     req = urllib.request.Request(YAHOO_API + "?" + urllib.parse.urlencode(params),
-                                 headers={"User-Agent": f"Yahoo AppID: {app_id}"})
+                                 headers={"User-Agent": "daily-ranking-site/1.0"})  # appid はクエリだけで渡す（ヘッダーと重複すると401）
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
