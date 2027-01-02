@@ -336,6 +336,8 @@ def main():
         if not args.demo and not y_app:
             sys.exit("YAHOO_APP_ID を設定してください（動作確認だけなら --demo）")
         genres = [g for g in cfg["genres"] if g.get("yahoo_id")]
+        for g in genres:
+            g["name"] = g.get("yahoo_name", g["name"])
     else:
         app_id, key = os.environ.get("RAKUTEN_APP_ID"), os.environ.get("RAKUTEN_ACCESS_KEY")
         aff = os.environ.get("RAKUTEN_AFFILIATE_ID") or cfg.get("rakuten_affiliate_id", "")  # 公開リンクに含まれるIDなので設定ファイルに置いてよい

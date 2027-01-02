@@ -25,19 +25,22 @@
       "id": "100026",
       "slug": "pc",
       "name": "パソコン・周辺機器",
-      "yahoo_id": "2502"
+      "yahoo_id": "2502",
+      "yahoo_name": "スマホ・タブレット・パソコン"
     },
     {
       "id": "100939",
       "slug": "beauty",
       "name": "美容・コスメ・香水",
-      "yahoo_id": "2501"
+      "yahoo_id": "2501",
+      "yahoo_name": "コスメ・美容・ヘアケア"
     },
     {
       "id": "215783",
       "slug": "daily",
       "name": "日用品雑貨・文房具・手芸",
-      "yahoo_id": "2508"
+      "yahoo_id": "2508",
+      "yahoo_name": "キッチン・日用品・文具"
     },
     {
       "id": "558944",
@@ -48,19 +51,22 @@
       "id": "101213",
       "slug": "pet",
       "name": "ペット・ペットグッズ",
-      "yahoo_id": "2509"
+      "yahoo_id": "2509",
+      "yahoo_name": "ペット用品"
     },
     {
       "id": "101070",
       "slug": "outdoor",
       "name": "スポーツ・アウトドア",
-      "yahoo_id": "2513"
+      "yahoo_id": "2513",
+      "yahoo_name": "アウトドア・釣り・旅行用品"
     },
     {
       "id": "100533",
       "slug": "baby",
       "name": "キッズ・ベビー・マタニティ",
-      "yahoo_id": "2497"
+      "yahoo_id": "2497",
+      "yahoo_name": "ベビー・キッズ・マタニティ"
     },
     {
       "id": "",
