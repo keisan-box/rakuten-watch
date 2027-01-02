@@ -25,14 +25,14 @@
   "evening_by_weekday": ["suzuri", "tool", "coconala", "line", "prompt", "promo", "tool"],
 
   "line_stickers": [
-    {"title": "まるもちの 家族れんらく", "text": "「今から帰る」「ごはんできたよ」「駅についたよ」など、家族の連絡がスタンプひとつで済みます。", "url": ""},
-    {"title": "まるもちの ていねい敬語", "text": "「承知しました」など、目上の人にも送りやすい丁寧なスタンプです。", "url": ""},
-    {"title": "まるもちの お仕事れんらく", "text": "職場のLINEで使いやすい、報告・連絡・相談のスタンプです。", "url": ""},
-    {"title": "まるもちの ゆるっとタメ口", "text": "友だちとのやりとりに、ゆるいタメ口のまるもちをどうぞ。", "url": ""},
-    {"title": "まるもちの お誕生日・お祝い", "text": "誕生日や合格、おめでたい日にそのまま送れるお祝いスタンプです。", "url": ""},
-    {"title": "まるもちの 推し活", "text": "推しの話で盛り上がるときに使える、推し活スタンプです。", "url": ""},
-    {"title": "まるもちの 冬のあいさつ", "text": "寒い季節のあいさつや気づかいに使える冬のスタンプです。", "url": ""},
-    {"title": "まるもちの 春のあいさつ", "text": "新生活や春のあいさつに使えるスタンプです。", "url": ""}
+    {"title": "まるもちの 家族れんらく", "text": "「今から帰る」「ごはんできたよ」「駅についたよ」など、家族の連絡がスタンプひとつで済みます。", "url": "https://store.line.me/stickershop/product/38657681/ja"},
+    {"title": "まるもちの お仕事れんらく", "text": "職場のLINEで使いやすい、報告・連絡・相談のスタンプです。", "url": "https://store.line.me/stickershop/product/38657714/ja"},
+    {"title": "まるもちの 冬のあいさつ", "text": "寒い季節のあいさつや気づかいに使える冬のスタンプです。", "url": "https://store.line.me/stickershop/product/38628300/ja"},
+    {"title": "まるもちの ていねい敬語", "text": "「承知しました」など、目上の人にも送りやすい丁寧なスタンプです。", "url": "https://store.line.me/stickershop/product/38588832/ja"},
+    {"title": "まるもちの ゆるっとタメ口", "text": "友だちとのやりとりに、ゆるいタメ口のまるもちをどうぞ。", "url": "https://store.line.me/stickershop/product/38572785/ja"},
+    {"title": "まるもちの お誕生日・お祝い", "text": "誕生日や合格、おめでたい日にそのまま送れるお祝いスタンプです。", "url": "https://store.line.me/stickershop/product/38723624/ja"},
+    {"title": "まるもちの 推し活", "text": "推しの話で盛り上がるときに使える、推し活スタンプです。", "url": "https://store.line.me/stickershop/product/38723619/ja"},
+    {"title": "まるもちの 春のあいさつ", "text": "新生活や春のあいさつに使えるスタンプです。", "url": "https://store.line.me/stickershop/product/38695015/ja"}
   ],
 
   "coconala_texts": [
