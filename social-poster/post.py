@@ -159,6 +159,44 @@ def coconala_post(cfg, idx):
             f"{first}\n▶ {url}"]
 
 
+def suzuri_post(cfg, state):
+    """SUZURIの新作紹介。suzuri-shop/posted.json（投稿済みデザイン）から、まだ紹介していない一番新しいものを選ぶ"""
+    shop = cfg["links"].get("suzuri", "")
+    base = ROOT.parent / "suzuri-shop"
+    try:
+        posted = json.loads((base / "posted.json").read_text(encoding="utf-8"))
+        phrases = {x["id"]: x for x in json.loads((base / "phrases.json").read_text(encoding="utf-8"))}
+    except Exception:
+        return None
+    done = set(state.setdefault("suzuri_done", []))
+    left = sorted((v.get("at", ""), k) for k, v in posted.items() if k not in done and k in phrases)
+    if not left or not usable(shop):
+        return None
+    did = left[-1][1]
+    state["suzuri_done"] = (state["suzuri_done"] + [did])[-300:]
+    words = "".join(phrases[did]["lines"])
+    hint = "SUZURIで「ゆる語録商店」と検索"
+    return [f"ゆる語録商店の新作「{words}」。\nTシャツ・パーカー・マグ・ステッカー・スマホケースなどにしました。\n\n▶ {shop}\n（{hint}）",
+            f"ゆる語録商店の新作「{words}」。Tシャツやマグなどにしました。\n▶ {shop}\n（{hint}）",
+            f"新作グッズ「{words}」\n▶ {shop}\n（{hint}）"]
+
+
+def line_post(cfg, idx):
+    """LINEスタンプ「まるもち」の紹介。URLが未登録のセットは検索ワードだけで案内する"""
+    items = cfg.get("line_stickers") or []
+    if not items:
+        return None
+    it = items[idx % len(items)]
+    url = it.get("url", "")
+    hint = "LINEスタンプショップで「まるもち」と検索"
+    link = f"\n▶ {url}" if usable(url) else ""
+    t = it["text"]
+    first = t.split("\n")[0]
+    return [f"LINEスタンプ「{it['title']}」販売中です。\n{t}{link}\n（{hint}）",
+            f"LINEスタンプ「{it['title']}」販売中。\n{first}{link}\n（{hint}）",
+            f"LINEスタンプ「{it['title']}」{link}\n（{hint}）"]
+
+
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "sns-autopost/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -254,6 +292,17 @@ def build(cfg, state, slot, day):
         if p:
             state["coconala"] = state.get("coconala", 0) + 1
             return "coconala", p
+        kind = "prompt"
+    if kind == "suzuri":
+        p = suzuri_post(cfg, state)
+        if p:
+            return "suzuri", p
+        kind = "prompt"
+    if kind == "line":
+        p = line_post(cfg, state.get("line", 0))
+        if p:
+            state["line"] = state.get("line", 0) + 1
+            return "line", p
         kind = "prompt"
     if kind == "promo":
         p = promo_post(cfg, state["promo"])

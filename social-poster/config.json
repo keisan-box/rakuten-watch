@@ -5,7 +5,8 @@
     "note": "https://note.com/shigoto_ailab",
     "tools_site": "https://keisan-box.github.io",
     "rakuten_site": "https://keisan-box.github.io/rakuten-watch",
-    "coconala": "https://coconala.com/users/6452603"
+    "coconala": "https://coconala.com/users/6452603",
+    "suzuri": "https://suzuri.jp/yurugoroku"
   },
   "tools_json_url": "https://raw.githubusercontent.com/keisan-box/keisan-box.github.io/main/tools.json",
   "games_json_url": "https://raw.githubusercontent.com/keisan-box/keisan-box.github.io/main/games.json",
@@ -20,8 +21,19 @@
   "x_api_allow_links": false,
   "x_client_id": "cVdyNGxCUzRhMVNjV0hFa2c0M0s6MTpjaQ",
 
-  "schedule_note": "曜日ごとの夕方の投稿内容。0=月曜。coconala=ココナラ受注サービスの紹介（週1回・水曜）。朝は楽天の値下がり情報（データが無い日はプロンプト）。",
-  "evening_by_weekday": ["prompt", "tool", "coconala", "tool", "prompt", "promo", "tool"],
+  "schedule_note": "曜日ごとの夕方の投稿内容。0=月曜。coconala=ココナラ受注サービスの紹介（週1回・水曜）。suzuri=SUZURI新作（月曜）、line=LINEスタンプまるもち（木曜）。朝は楽天の値下がり情報（データが無い日はプロンプト）。",
+  "evening_by_weekday": ["suzuri", "tool", "coconala", "line", "prompt", "promo", "tool"],
+
+  "line_stickers": [
+    {"title": "まるもちの 家族れんらく", "text": "「今から帰る」「ごはんできたよ」「駅についたよ」など、家族の連絡がスタンプひとつで済みます。", "url": ""},
+    {"title": "まるもちの ていねい敬語", "text": "「承知しました」など、目上の人にも送りやすい丁寧なスタンプです。", "url": ""},
+    {"title": "まるもちの お仕事れんらく", "text": "職場のLINEで使いやすい、報告・連絡・相談のスタンプです。", "url": ""},
+    {"title": "まるもちの ゆるっとタメ口", "text": "友だちとのやりとりに、ゆるいタメ口のまるもちをどうぞ。", "url": ""},
+    {"title": "まるもちの お誕生日・お祝い", "text": "誕生日や合格、おめでたい日にそのまま送れるお祝いスタンプです。", "url": ""},
+    {"title": "まるもちの 推し活", "text": "推しの話で盛り上がるときに使える、推し活スタンプです。", "url": ""},
+    {"title": "まるもちの 冬のあいさつ", "text": "寒い季節のあいさつや気づかいに使える冬のスタンプです。", "url": ""},
+    {"title": "まるもちの 春のあいさつ", "text": "新生活や春のあいさつに使えるスタンプです。", "url": ""}
+  ],
 
   "coconala_texts": [
     {"text": "Excelやスプレッドシートの「この作業、関数でできないかな？」を代わりに作ります。\nやりたいことと表の形を書くだけ。使い方メモ付きでお渡しします。", "url": "https://coconala.com/services/4577853"},
