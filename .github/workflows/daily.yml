@@ -1,9 +1,8 @@
 name: daily-update
 
 on:
-  # 楽天APIキー取得後に有効化する（楽天ウェブサービスのポータルがメンテナンス中のため）
-  # schedule:
-  #   - cron: "17 21 * * *"   # 毎朝 6:17 JST（毎時0分は混むので少しずらす）
+  schedule:
+    - cron: "17 21 * * *"   # 毎朝 6:17 JST（毎時0分は混むので少しずらす）
   workflow_dispatch:
 
 permissions:
