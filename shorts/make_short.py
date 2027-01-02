@@ -188,7 +188,9 @@ def choose(fmt_pref, data, genres, cfg, day):
             items = []
             for it in data["genres"][slug][:n]:
                 p = prev.get(it["code"])
-                items.append(dict(it, genre=g["name"], genre_slug=slug, prev_rank=p["rank"] if p else None))
+                # 前日データが無い日（初日など）は順位の変化を出さない
+                pr = (p["rank"] if p else None) if prev else "unknown"
+                items.append(dict(it, genre=g["name"], genre_slug=slug, prev_rank=pr))
             return "spotlight", items, g["name"]
         if len(pools[f]) >= 3:
             return f, pools[f][:n], None
@@ -236,7 +238,9 @@ def script(fmt, items, genre_name, day, cfg):
             say = f"ナンバー{pos}、{short_genre(it['genre'])}の{ST['rank']}{it['rank']}位に初登場、{nm}。"
         else:
             move = ""
-            if it.get("prev_rank") is None:
+            if it.get("prev_rank") == "unknown":
+                pass
+            elif it.get("prev_rank") is None:
                 move = "初登場。"
             elif it["prev_rank"] > it["rank"]:
                 move = f"昨日の{it['prev_rank']}位からアップ。"
@@ -424,6 +428,8 @@ def render_scene(sc, fmt, day, idx, total, t, cfg, cache, genre_name):
     if sc["kind"] == "intro":
         chip(d, 0, 250, f"{day.year}年{day.month}月{day.day}日", font(44), ACCENT, (255, 255, 255), anchor_center=True)
         f = font(118)
+        while max(text_w(d, ln, f) for ln in sc["lines"]) > W - 120 and f.size > 60:
+            f = font(f.size - 6)
         for k, ln in enumerate(sc["lines"]):
             ak = ease((t - 0.15 * k) / 0.45)
             y = 440 + k * 170 + int((1 - ak) * 90)
@@ -482,7 +488,9 @@ def render_scene(sc, fmt, day, idx, total, t, cfg, cache, genre_name):
             f2 = font(96)
             s = f"{it['price']:,}円"
             center(d, y, s, f2, WHITE)
-            if fmt == "new" or it.get("prev_rank") is None:
+            if fmt != "new" and it.get("prev_rank") == "unknown":
+                tag = ""
+            elif fmt == "new" or it.get("prev_rank") is None:
                 tag = f"初登場 {it['rank']}位"
             elif it["prev_rank"] > it["rank"]:
                 tag = f"▲ 昨日{it['prev_rank']}位から"
@@ -490,7 +498,7 @@ def render_scene(sc, fmt, day, idx, total, t, cfg, cache, genre_name):
                 tag = f"▼ 昨日{it['prev_rank']}位"
             else:
                 tag = "昨日と同じ順位"
-            if an > 0.5:
+            if an > 0.5 and tag:
                 chip(d, 0, y + 125, tag, font(40), GREEN if "▼" not in tag else (71, 85, 105), (255, 255, 255), anchor_center=True)
     caption(d, sc["say"])
     return im
